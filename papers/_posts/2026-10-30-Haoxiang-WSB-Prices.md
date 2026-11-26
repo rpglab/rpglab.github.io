@@ -7,7 +7,7 @@ year: 2026
 ref: Haoxiang Wan et al, arXiv, 2026.
 journal: "arXiv"
 pdf:
-webpdf: https://arxiv.org/pdf/2611.19608 https://arxiv.org/abs/2611.19608
+webpdf: https://arxiv.org/pdf/2611.19608
 doi:
 arxiv: https://arxiv.org/abs/2611.19608
 ---
