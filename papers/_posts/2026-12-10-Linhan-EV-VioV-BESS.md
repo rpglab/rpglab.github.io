@@ -8,7 +8,7 @@ ref: Linhan Fang et al, IEEE Transactions on Transportation Electrification, 202
 journal: "IEEE Transactions on Transportation Electrification"
 pdf: 
 webpdf: https://arxiv.org/pdf/2511.00297
-doi: 
+doi: 10.1109/TTE.2026.3765449
 arxiv: https://arxiv.org/abs/2511.00297
 ---
 
