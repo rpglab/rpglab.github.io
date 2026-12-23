@@ -25,6 +25,20 @@
 
 	<meta charset="utf-8"/>
 	<title>{{ page.title }}</title>
+
+	<!-- Link previews for LinkedIn and other apps (Open Graph). One small picture per kind of page, in /images/cards/. -->
+	{% assign og_card = 'lab' %}{% if page.layout == 'paper' %}{% assign og_card = 'paper' %}{% elsif page.layout == 'newsitem' %}{% assign og_card = 'news' %}{% elsif page.layout == 'resource' %}{% if page.type contains 'Code' %}{% assign og_card = 'code' %}{% elsif page.type == 'Dataset' %}{% assign og_card = 'dataset' %}{% elsif page.type == 'Course' %}{% assign og_card = 'course' %}{% elsif page.type == 'Documents' %}{% assign og_card = 'guide' %}{% endif %}{% endif %}
+	{% capture og_image %}https://rpglab.github.io/images/cards/{{ og_card }}.png{% endcapture %}{% if page.layout == 'member' and page.image %}{% capture og_image %}https://rpglab.github.io{{ page.image }}{% endcapture %}{% endif %}{% if page.card %}{% capture og_image %}https://rpglab.github.io{{ page.card }}{% endcapture %}{% endif %}
+	{% if page.layout == 'paper' %}{% capture og_desc %}{{ page.authors | strip }} {{ page.journal | strip }}, {{ page.year }}.{% endcapture %}{% elsif page.layout == 'member' and page.position %}{% capture og_desc %}{{ page.position | strip }}, RPG Lab, University of Houston.{% endcapture %}{% elsif page.description %}{% assign og_desc = page.description %}{% else %}{% assign og_desc = 'Renewable Power Grid Lab at the University of Houston: research on renewable power grids, with open data, code and courses.' %}{% endif %}
+	{% capture og_desc %}{{ og_desc | markdownify | strip_html | strip_newlines | strip | truncate: 220 | escape_once }}{% endcapture %}
+	<meta name="description" content="{{ og_desc }}">
+	<meta property="og:site_name" content="RPG Lab, University of Houston">
+	<meta property="og:type" content="{% if page.layout == 'paper' or page.layout == 'newsitem' or page.layout == 'post' %}article{% else %}website{% endif %}">
+	<meta property="og:title" content="{{ page.title | strip_html | strip | escape }}">
+	<meta property="og:description" content="{{ og_desc }}">
+	<meta property="og:url" content="https://rpglab.github.io{{ page.url }}">
+	<meta property="og:image" content="{{ og_image }}">
+	<meta name="twitter:card" content="summary">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 	<!-- RSS feed -->
