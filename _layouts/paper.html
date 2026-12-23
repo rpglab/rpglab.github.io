@@ -132,16 +132,17 @@ layout: default
 			{% if page.authors %}
 			<div class="smallhead">
 				Authors in the <a href="/people/">RPG Lab</a>
-				<div height: 30px></div>
-				  <font size="-2">(might be unordered here; check the citation below)</font>
 				<div class="smallspacer"></div>
 			</div>			
 			<div class="pad-left note">
 				<div class="smallspacer"></div>
+				{% comment %} Lab members are listed in the paper's own author order: for each name in "authors", show the member whose name it is. {% endcomment %}
+				{% assign author_names = page.authors | split: ',' %}
+				{% for author_name in author_names %}
 				{% for member in site.categories.people %}
 					{% assign name = member.title %}
 					{% assign searchstring = name %}
-					{% if page.authors contains searchstring %}
+					{% if author_name contains searchstring %}
 						{% if member.image %}
 							<a href="{{ member.url }}" class="off">
 							<div class="handlebox" style="padding-left">
@@ -155,6 +156,7 @@ layout: default
 						{% endif %}
 						<div class="bigspacer"></div>
 					{% endif %}
+				{% endfor %}
 				{% endfor %}
 			</div>
 			<div class="bigspacer"></div>
