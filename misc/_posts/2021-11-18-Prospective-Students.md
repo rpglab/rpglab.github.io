@@ -1,5 +1,6 @@
 ---
-layout: misc
+layout: join
+full_width: true
 title: Prospective Students
 ---
 

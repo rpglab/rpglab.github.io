@@ -635,3 +635,30 @@ main.page-wide + .site-ftr { margin-top: 0; }
 @media (max-width: 575.98px) {
   .pb-f-top-2 { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ==========================================================================
+   Join pages (/misc/Prospective-Students/ and /misc/Visiting-Scholars/)
+   The layout _layouts/join.html: the header band of the list pages, three links
+   under the title, the page's own text on the left and the lab photos on the right.
+   ========================================================================== */
+
+.jn-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.jn-tabs .button { min-height: 44px; padding: 0 16px; font-size: 16px; }
+.jn-tabs .button[aria-current="page"], .jn-tabs .button[aria-current="page"]:hover { border-color: var(--ink); background: var(--ink); color: #FFFFFF; }
+.jn-main { padding: 40px 0 64px; }
+.jn-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.jn-body h2 { margin-top: 1.7em; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.012em; }
+.jn-body h2:first-child { margin-top: 0; }
+.jn-side { display: grid; gap: 26px; }
+.jn-photo { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.jn-photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.jn-photo figcaption { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+
+@media (max-width: 991.98px) {
+  .jn-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .jn-side { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+}
+@media (max-width: 767.98px) {
+  .jn-main { padding: 26px 0 44px; }
+  .jn-body h2 { font-size: 23px; }
+}

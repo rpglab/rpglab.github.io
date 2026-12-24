@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{% comment %}
+The two pages behind "Join" in the menu: Prospective Students and Visiting Scholars.
+A page uses it with two lines in its top part:  layout: join  and  full_width: true
+The text of the page is not touched: it is printed in the left column as it stands in the file.
+Written here by hand: the three links under the title, and the three photos with their captions, the newest first
+(the first is the photo of the home page; the other two are in images/join/).
+{% endcomment %}
+<section class="pb-hero">
+	<div class="container">
+		<p class="eyebrow eyebrow-red">Join</p>
+		<h1>{{ page.title }}</h1>
+		<nav class="jn-tabs" aria-label="Join the lab">
+			<a class="button button-line" href="/misc/Prospective-Students/"{% if page.url == '/misc/Prospective-Students/' %} aria-current="page"{% endif %}>Prospective Students</a>
+			<a class="button button-line" href="/misc/Visiting-Scholars/"{% if page.url == '/misc/Visiting-Scholars/' %} aria-current="page"{% endif %}>Visiting Scholars</a>
+			<a class="button button-line" href="/misc/Contact/">Contact</a>
+		</nav>
+	</div>
+</section>
+
+<section class="jn-main">
+	<div class="container jn-grid">
+		<div class="post jn-body">
+			{{ content }}
+		</div>
+		<aside class="jn-side">
+			<figure class="jn-photo">
+				<img src="/images/home/lab-2025-pesgm.jpg" width="960" height="640" loading="lazy" alt="Nine lab members and alumni standing in front of the conference sign">
+				<figcaption>Lab members and alumni at the 2025 IEEE PES General Meeting in Austin</figcaption>
+			</figure>
+			<figure class="jn-photo">
+				<img src="/images/join/lab-2024-group-lunch.jpg" width="960" height="640" loading="lazy" alt="Eight lab members seated around a round table in a restaurant">
+				<figcaption>Group lunch to welcome two new PhD students, October 2024</figcaption>
+			</figure>
+			<figure class="jn-photo">
+				<img src="/images/join/lab-2023-group-meeting.jpg" width="960" height="640" loading="lazy" alt="Ten lab members standing in a conference room, with two more on the wall screen">
+				<figcaption>Group meeting in the ECE conference room, January 2023</figcaption>
+			</figure>
+		</aside>
+	</div>
+</section>
