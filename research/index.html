@@ -16,6 +16,7 @@ Where a paper goes is said in one place, the list _data/research.yml, with one l
 A paper that names two domains or two directions is listed and counted in both.
 A paper file may carry the same list itself, as a line "research: [foundations, bulk]"; that line wins.
 A paper that is in neither place is not listed on this page.
+The number of papers of a section and of a block is a link to the Publications page with those filters chosen.
 Which papers a block shows first, and how many, is said in _data/research_first.yml; the others follow, newest first.
 
 The texts of the sections are written here by hand.
@@ -49,6 +50,8 @@ The texts of the sections are written here by hand.
 {% assign n_across = n_ai_x | plus: n_dc_x | plus: n_fd_x %}
 {% comment %} The number of open resources, counted as on the home page: Dataset, any type with "Code" in it, Course, Documents. {% endcomment %}
 {% assign n_open = 0 %}{% for r in site.categories.resources %}{% if r.type == 'Dataset' or r.type == 'Course' or r.type == 'Documents' or r.type contains 'Code' %}{% assign n_open = n_open | plus: 1 %}{% endif %}{% endfor %}
+{% comment %} The open resources of each direction, placed as on the Resources page: by a line "research:" in the resource file, else by the paper the resource names, else by _data/research_resources.yml. They are the numbers of the links "All N open resources", which open the Resources page with that direction chosen. {% endcomment %}
+{% assign n_res_ai = 0 %}{% assign n_res_fd = 0 %}{% for r in site.categories.resources %}{% unless r.type == 'OpenWork' %}{% assign r_tags = r.research %}{% unless r_tags %}{% if r.paper %}{% assign r_pkey = r.paper | remove: '/papers/' | remove: '/' %}{% assign r_tags = site.data.research[r_pkey] %}{% endif %}{% endunless %}{% unless r_tags %}{% assign r_key = r.url | remove: '/resources/' | remove: '/' %}{% assign r_tags = site.data.research_resources[r_key] %}{% endunless %}{% if r_tags contains 'ai-for-power-systems' %}{% assign n_res_ai = n_res_ai | plus: 1 %}{% endif %}{% if r_tags contains 'foundations' %}{% assign n_res_fd = n_res_fd | plus: 1 %}{% endif %}{% endunless %}{% endfor %}
 <!-- Papers placed on this page: {{ n_placed }}. Papers that are not placed: {{ n_unplaced }}. -->
 
 <section class="rs-hero">
@@ -113,7 +116,7 @@ The texts of the sections are written here by hand.
 				<p class="rs-tagline">AI-enhanced grid planning and operation</p>
 				<p class="rs-q">How can AI make grid planning and operation faster and better informed, without giving up security?</p>
 				<p>We embed learning models in the optimization and simulation tools that plan and operate the grid: neural networks that reduce unit commitment and optimal power flow problems, learned frequency and battery degradation models placed inside scheduling, and forecasts of load, net load, and prices. Today this work uses machine learning, mainly deep learning. AI agents and language-model-based methods are planned.</p>
-				<p class="rs-meta">{{ n_ai }} papers</p>
+				<p class="rs-meta"><a href="/papers/?research=ai-for-power-systems">{{ n_ai }} papers</a></p>
 			</div>
 			<figure class="rs-fig">
 				<img src="/images/research/ai-for-power-systems.svg" width="480" height="170" loading="lazy" alt="Drawing of a power system in grey, with a neural network above it, linked by dotted lines to the transmission line, the distribution feeder and the microgrid.">
@@ -128,7 +131,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Bulk Power Systems</h3>
 				<p class="rs-meta">Machine learning for unit commitment, optimal power flow, frequency security, inertia estimation, and forecasting.</p>
-				<p class="rs-meta rs-count">{{ n_ai_b }} {% if n_ai_b == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=ai-for-power-systems&amp;system=bulk">{{ n_ai_b }} {% if n_ai_b == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="ai-for-power-systems" domain="bulk" %}
 		</div>
@@ -136,7 +139,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Distribution Systems</h3>
 				<p class="rs-meta">Machine learning and data-driven methods for load forecasting, fault location, cable degradation, and EV charging demand.</p>
-				<p class="rs-meta rs-count">{{ n_ai_d }} {% if n_ai_d == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=ai-for-power-systems&amp;system=distribution">{{ n_ai_d }} {% if n_ai_d == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="ai-for-power-systems" domain="distribution" %}
 		</div>
@@ -144,7 +147,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Microgrids &amp; On-Site Power</h3>
 				<p class="rs-meta">Neural battery degradation models inside microgrid scheduling and sizing, and net-load forecasting.</p>
-				<p class="rs-meta rs-count">{{ n_ai_m }} {% if n_ai_m == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=ai-for-power-systems&amp;system=microgrids">{{ n_ai_m }} {% if n_ai_m == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="ai-for-power-systems" domain="microgrids" %}
 		</div>
@@ -154,7 +157,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Across systems</h3>
 				<p class="rs-meta">Work that applies to systems at two or more scales.</p>
-				<p class="rs-meta rs-count">{{ n_ai_x }} {% if n_ai_x == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=ai-for-power-systems&amp;system=across">{{ n_ai_x }} {% if n_ai_x == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="ai-for-power-systems" domain="across" %}
 		</div>
@@ -163,7 +166,7 @@ The texts of the sections are written here by hand.
 		<div class="rs-open">
 			<div class="rs-open-head">
 				<h3 class="rs-kicker">Open data, code and courses: a selection</h3>
-				<a class="rs-res-all" href="/resources/">All {{ n_open }} open resources</a>
+				<a class="rs-res-all" href="/resources/?research=ai-for-power-systems">All {{ n_res_ai }} open resources</a>
 			</div>
 			<div class="rs-res-grid">
 				<a class="rs-res" href="/resources/ECE6378-ML4PS/"><span class="rs-chip">Open course</span><span class="rs-res-title">ECE 6378: Machine Learning with Applications in Power Systems</span></a>
@@ -188,7 +191,7 @@ The texts of the sections are written here by hand.
 				<p class="rs-tagline">Grid integration of data centers</p>
 				<p class="rs-q">How can power systems reliably serve the electricity demand of AI?</p>
 				<p>We study where data centers can connect, how much load the grid can host, what their computing flexibility is worth to grid operation, and how on-site resources reduce the grid capacity they request. This direction applies our power system models directly.</p>
-				<p class="rs-meta">{{ n_dc }} papers</p>
+				<p class="rs-meta"><a href="/papers/?research=power-systems-for-ai">{{ n_dc }} papers</a></p>
 			</div>
 			<figure class="rs-fig">
 				<img src="/images/research/power-systems-for-ai.svg" width="480" height="170" loading="lazy" alt="Drawing of a power system in grey, with three data centers in red: a large one connected to the transmission line, a small one on the distribution feeder, and one inside the microgrid.">
@@ -203,7 +206,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Bulk Power Systems</h3>
 				<p class="rs-meta">Hosting capacity, siting, expansion planning, load flexibility, and electromagnetic transient studies for hyperscale data centers.</p>
-				<p class="rs-meta rs-count">{{ n_dc_b }} {% if n_dc_b == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=power-systems-for-ai&amp;system=bulk">{{ n_dc_b }} {% if n_dc_b == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="power-systems-for-ai" domain="bulk" %}
 		</div>
@@ -211,7 +214,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Distribution Systems</h3>
 				<p class="rs-meta">Hosting capacity and workload flexibility for edge data centers in distribution networks.</p>
-				<p class="rs-meta rs-count">{{ n_dc_d }} {% if n_dc_d == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=power-systems-for-ai&amp;system=distribution">{{ n_dc_d }} {% if n_dc_d == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="power-systems-for-ai" domain="distribution" %}
 		</div>
@@ -219,7 +222,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Microgrids &amp; On-Site Power</h3>
 				<p class="rs-meta">On-site solar, storage, and flexible computing that reduce the grid capacity a data center requests.</p>
-				<p class="rs-meta rs-count">{{ n_dc_m }} {% if n_dc_m == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=power-systems-for-ai&amp;system=microgrids">{{ n_dc_m }} {% if n_dc_m == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="power-systems-for-ai" domain="microgrids" %}
 		</div>
@@ -229,7 +232,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Across systems</h3>
 				<p class="rs-meta">Work that applies to systems at two or more scales.</p>
-				<p class="rs-meta rs-count">{{ n_dc_x }} {% if n_dc_x == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=power-systems-for-ai&amp;system=across">{{ n_dc_x }} {% if n_dc_x == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="power-systems-for-ai" domain="across" %}
 		</div>
@@ -250,7 +253,7 @@ The texts of the sections are written here by hand.
 				<p class="rs-tagline">Physics-based modeling, simulation, and optimization</p>
 				<p class="rs-q">What does it take to plan and operate a reliable renewable power grid?</p>
 				<p>This is the long-running core of the lab: models, simulation tools, and optimization methods for the planning, operation, and stability of renewable power grids. It is an active research programme in its own right, and both directions above build on it.</p>
-				<p class="rs-meta">{{ n_fd }} papers</p>
+				<p class="rs-meta"><a href="/papers/?research=foundations">{{ n_fd }} papers</a></p>
 			</div>
 			<figure class="rs-fig">
 				<img src="/images/home/power-system.svg" width="480" height="170" loading="lazy" alt="Drawing of a power system in three parts: wind turbines, solar panels, a power plant and a transmission line; a substation, feeder, homes and an electric vehicle; and a microgrid with solar panels and a battery. Wind, solar and storage are drawn in red.">
@@ -265,7 +268,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Bulk Power Systems</h3>
 				<p class="rs-meta">Scheduling, network flexibility, expansion planning, frequency stability, and markets for renewable-rich bulk power systems.</p>
-				<p class="rs-meta rs-count">{{ n_fd_b }} {% if n_fd_b == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=foundations&amp;system=bulk">{{ n_fd_b }} {% if n_fd_b == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="foundations" domain="bulk" %}
 		</div>
@@ -273,7 +276,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Distribution Systems</h3>
 				<p class="rs-meta">EV integration, storage siting, network reinforcement, reconfiguration, and voltage regulation in distribution systems.</p>
-				<p class="rs-meta rs-count">{{ n_fd_d }} {% if n_fd_d == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=foundations&amp;system=distribution">{{ n_fd_d }} {% if n_fd_d == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="foundations" domain="distribution" %}
 		</div>
@@ -281,7 +284,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Microgrids &amp; On-Site Power</h3>
 				<p class="rs-meta">Sizing, energy management, and resilience for microgrids, water-energy systems, and offshore platforms.</p>
-				<p class="rs-meta rs-count">{{ n_fd_m }} {% if n_fd_m == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=foundations&amp;system=microgrids">{{ n_fd_m }} {% if n_fd_m == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="foundations" domain="microgrids" %}
 		</div>
@@ -291,7 +294,7 @@ The texts of the sections are written here by hand.
 			<div class="rs-dom-head">
 				<h3>Across systems</h3>
 				<p class="rs-meta">Work that applies to systems at two or more scales.</p>
-				<p class="rs-meta rs-count">{{ n_fd_x }} {% if n_fd_x == 1 %}paper{% else %}papers{% endif %}</p>
+				<p class="rs-meta rs-count"><a href="/papers/?research=foundations&amp;system=across">{{ n_fd_x }} {% if n_fd_x == 1 %}paper{% else %}papers{% endif %}</a></p>
 			</div>
 			{% include research-papers.html direction="foundations" domain="across" %}
 		</div>
@@ -300,7 +303,7 @@ The texts of the sections are written here by hand.
 		<div class="rs-open">
 			<div class="rs-open-head">
 				<h3 class="rs-kicker">Open data, code and courses: a selection</h3>
-				<a class="rs-res-all" href="/resources/">All {{ n_open }} open resources</a>
+				<a class="rs-res-all" href="/resources/?research=foundations">All {{ n_res_fd }} open resources</a>
 			</div>
 			<div class="rs-res-grid">
 				<a class="rs-res" href="/resources/ECE6379-PSOM/"><span class="rs-chip">Open course</span><span class="rs-res-title">ECE 6379: Power System Operations and Modeling</span></a>

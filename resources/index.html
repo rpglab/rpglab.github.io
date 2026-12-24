@@ -17,7 +17,7 @@ A resource of the type "OpenWork" (the list of papers with data or codes) is not
 with a link near the top of the page.
 
 Each row carries what the filters need (see _includes/resource-row.html):
-  the type        from the resource's "type"
+  the type        from the resource's "type"; every type with the word "Code" also answers to the button "All Codes"
   the research    direction and kind of power system: from the resource's paper, or from
                   _data/research_resources.yml, or from a line "research:" in the resource file
   the authors     the resource's "authors", for the lab member list
@@ -65,7 +65,8 @@ The filters and the search box are switched on by /js/list-filter.js. Without it
 				<div class="pb-f-row" role="group" aria-label="Type of resource">
 					<span class="pb-lab">Type</span>
 					<button type="button" class="pb-pill" data-key="type" data-value="" aria-pressed="true">All</button>
-					{% for type_name in type_names %}{% assign type_n = site.categories.resources | where: 'type', type_name | size %}{% if type_n > 0 %}<button type="button" class="pb-pill" data-key="type" data-value="{{ type_keys[forloop.index0] }}" aria-pressed="false">{{ type_heads[forloop.index0] }}</button>
+					{% for type_name in type_names %}{% assign type_n = site.categories.resources | where: 'type', type_name | size %}{% if type_n > 0 %}{% if type_name contains 'Code' %}{% unless code_pill %}{% assign code_pill = true %}<button type="button" class="pb-pill" data-key="type" data-value="code" aria-pressed="false">All Codes</button>
+					{% endunless %}{% endif %}<button type="button" class="pb-pill" data-key="type" data-value="{{ type_keys[forloop.index0] }}" aria-pressed="false">{{ type_heads[forloop.index0] }}</button>
 					{% endif %}{% endfor %}{% if n_other > 0 %}<button type="button" class="pb-pill" data-key="type" data-value="other" aria-pressed="false">Other Resources</button>{% endif %}
 				</div>
 				<div class="pb-f-row" role="group" aria-label="Research direction">

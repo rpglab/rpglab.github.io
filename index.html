@@ -42,13 +42,13 @@ categories:
 	</div>
 </section>
 
-<!-- Four numbers, counted from the resource posts -->
+<!-- Four numbers, counted from the resource posts. Each opens the Resources page with that type chosen. -->
 <section class="home-stats">
 	<div class="container stats">
-		<a class="stat" href="/resources/"><b>{{ n_data }}</b><span>Open datasets</span></a>
-		<a class="stat" href="/resources/"><b>{{ n_code }}</b><span>Open-source code packages</span></a>
-		<a class="stat" href="/resources/"><b>{{ n_course }}</b><span>Open graduate courses</span></a>
-		<a class="stat" href="/resources/"><b>{{ n_guide }}</b><span>Technical guides</span></a>
+		<a class="stat" href="/resources/?type=dataset"><b>{{ n_data }}</b><span>Open datasets</span></a>
+		<a class="stat" href="/resources/?type=code"><b>{{ n_code }}</b><span>Open-source code packages</span></a>
+		<a class="stat" href="/resources/?type=course"><b>{{ n_course }}</b><span>Open graduate courses</span></a>
+		<a class="stat" href="/resources/?type=documents"><b>{{ n_guide }}</b><span>Technical guides</span></a>
 	</div>
 </section>
 
