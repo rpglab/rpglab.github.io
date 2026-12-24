@@ -4,6 +4,8 @@ title: Internship - Summer 2026 - Haoxiang Wan - Argonne National Laboratory
 time: 2026-09-02
 link: 
 description: "Haoxiang Wan completed his summer internship at Argonne National Laboratory (ANL) in Summer 2026."
+internships:
+ - "Haoxiang Wan | Argonne National Laboratory | Summer 2026"
 ---
 
 <div class="smallhead" style="font-size:20px;">

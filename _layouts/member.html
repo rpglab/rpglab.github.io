@@ -180,6 +180,15 @@ layout: default
 			{{ content }}
 		</div>
 
+		{% comment %} Internships of this person, from the lines "internships:" of the news posts ("Name | Host | Period"), the newest post first; see the note at the top of people/index.html {% endcomment %}
+		{% assign m_title = member.title | strip %}{% assign n_ints = 0 %}{% capture ints %}{% for post in site.categories.news %}{% for line in post.internships %}{% assign parts = line | split: '|' %}{% assign who = parts[0] | strip %}{% if who == m_title %}{% assign n_ints = n_ints | plus: 1 %}
+		<p><a href="{{ post.url | escape }}" class="off">{{ parts[1] | strip | escape }}, {{ parts[2] | strip | escape }}</a></p>{% endif %}{% endfor %}{% endfor %}{% endcapture %}
+		{% if n_ints > 0 %}
+		<div class="bigspacer"></div>
+		<div class="head" style="color:black; font-size:28px;">Internships (with link) </div>
+		<div class="spacer"></div>{{ ints }}
+		{% endif %}
+
 		{% assign name = member.title %}
 		{% assign searchstring = name %}
 

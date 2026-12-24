@@ -682,3 +682,45 @@ main.page-wide + .site-ftr { margin-top: 0; }
   .ms-grid { grid-template-columns: minmax(0, 1fr); }
   .ms-toc { display: none; }
 }
+
+/* ==========================================================================
+   People page (/people/)
+   The links to the parts of the page under the note at the top, and the PhD
+   alumni: one full row for each, the entry on the left and beside it the
+   dissertation, the internships and the first position after the PhD.
+   ========================================================================== */
+
+.pp-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.pp-jump .button { min-height: 40px; padding: 0 14px; font-size: 15.5px; }
+#pi, #current, #phd-alumni, #other-alumni { scroll-margin-top: 16px; }
+
+.pa-list { border-top: 1px solid var(--line-2); }
+.pa-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line-2); }
+/* The items of a row (dissertation, internships, first position): a label and its line, with a thin line between two items.
+   The label sits 3 px lower than its line so that the two stand on one baseline. */
+.pa-facts { display: grid; grid-template-columns: 196px minmax(0, 1fr); align-content: start; margin: 0; }
+.pa-facts dt { margin: 0; padding: 13px 16px 10px 0; font-size: 13px; line-height: 1.4; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.pa-facts dd { margin: 0; padding: 10px 0; font-size: 16.5px; line-height: 1.45; font-weight: 400; color: var(--ink); }
+.pa-facts dt:not(:first-of-type), .pa-facts dd:not(:first-of-type) { border-top: 1px solid var(--line); }
+.pa-facts dt:first-of-type { padding-top: 3px; }
+.pa-facts dd:first-of-type { padding-top: 0; }
+.pa-facts dt:last-of-type, .pa-facts dd:last-of-type { padding-bottom: 0; }
+.pa-line { display: block; }
+.pa-line + .pa-line { margin-top: 3px; }
+.pa-link { margin-left: 0; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+
+@media (max-width: 991.98px) {
+  .pa-item { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: 20px 0; }
+}
+@media (max-width: 767.98px) {
+  .pp-jump .button { min-height: 38px; padding: 0 12px; font-size: 15px; }
+}
+@media (max-width: 575.98px) {
+  .pa-facts { grid-template-columns: minmax(0, 1fr); }
+  .pa-facts dt { padding: 10px 0 1px; }
+  .pa-facts dt:first-of-type { padding-top: 0; }
+  .pa-facts dt:last-of-type { padding-bottom: 1px; }
+  .pa-facts dd, .pa-facts dd:first-of-type { padding: 0 0 10px; }
+  .pa-facts dd:not(:first-of-type) { border-top: 0; }
+  .pa-facts dd:last-of-type { padding-bottom: 0; }
+}

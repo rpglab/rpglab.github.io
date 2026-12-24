@@ -8,8 +8,10 @@ image: /images/team/Jesus_SilvaRodriguez.jpg
 cv: 
 index: "Water-energy nexus, Microgrid energy management, Power distribution system, Lunar grid"
 scholar: skVFX8cAAAAJ
+PhDissertationTitle: "Decentralized Co-Optimization of Water and Energy Distribution Systems"
 PhDissertation: 
 PhDefenseSlides: /pdfs/team/2025-11-24_Jesus_Silva-Rodriguez_Presentation.pdf
+FirstPosition: "Large Load Integration Engineer, Electric Reliability Council of Texas (ERCOT), Texas, USA"
 linkedin: jesus-silva-rodriguez-759446167
 website: 
 calendar: 

@@ -8,8 +8,10 @@ image: /images/team/Arun_Venkatesh_Ramesh.jpg
 cv: 
 index: Security-constrained unit commitment, Transmission switching, Machine learning
 scholar: https://scholar.google.com/citations?hl=en&user=2YIFx50AAAAJ
+PhDissertationTitle: "System Flexibility and AI Computational Enhancement for Day-Ahead Power System Operations"
 PhDissertation: /pdfs/team/2022-12-01_Arun_Dissertation.pdf
 PhDefenseSlides: /pdfs/team/2022-12-01_Arun_Presentation.pdf
+FirstPosition: "Sr. Market Optimization Software Engineer, GE-Digital, Houston, USA"
 linkedin: arun-venkatesh-ramesh-a645088a
 website: 
 calendar: 

@@ -8,8 +8,10 @@ image: /images/team/Mingjian_Tuo.jpg
 cv: 
 index: "Frequency-constrained unit commitment, Inertia estimation, Deep learning"
 scholar: 
+PhDissertationTitle: "Enhancing Frequency Stability of Low-Inertia Grids with Novel Security Constrained Unit Commitment Approaches"
 PhDissertation: /pdfs/team/2023-06-19_Mingjian_Dissertation.pdf
 PhDefenseSlides: /pdfs/team/2023-06-19_Mingjian_Presentation.pdf
+FirstPosition: "Assistant professor-equivalent faculty, Department of Electrical and Information Engineering, Hubei University of Automotive Technology, Hubei, China"
 linkedin: mingjian-tuo-983528234
 website: 
 calendar: 
@@ -24,7 +26,7 @@ Dr. Mingjian Tuo has received his PhD degree in Electrical Engineering from the 
 
 PhD Dissertation title: *"Enhancing Frequency Stability of Low-Inertia Grids with Novel Security Constrained Unit Commitment Approaches"*
 
-First Job: Associate professor-equivalent tenured faculty, Department of Electrical and Information Engineering, Hubei University of Automotive Technology, Hubei, China.
+First Job: Assistant professor-equivalent faculty, Department of Electrical and Information Engineering, Hubei University of Automotive Technology, Hubei, China.
 
 ## Education
 

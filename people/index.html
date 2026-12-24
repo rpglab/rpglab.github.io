@@ -4,6 +4,31 @@ title: RPG Lab / People
 categories:
  - people
 ---
+{% comment %}
+People page. Every file in people/_posts/ is one person. Nothing on this page needs editing when a person
+joins, graduates or does an internship: the lists and the two counts are made from the files.
+
+Where a person shows is set in the person's file:
+  rolePI: true     the Principal Investigator
+  alumni: true     an alumnus or alumna: under PhD Alumni with "Ph.D." in the line "position:", otherwise under Other Alumni
+  the order        current members by the date of the file, the longest in the lab first; alumni the newest first.
+                   An alumni file is named by the graduation date, or it carries a line "date:" with that date.
+
+A PhD alumnus or alumna has a full row: the entry as in the other lists and, beside it, what the person's file gives.
+Each of these lines is optional; without it that part of the row is left out:
+  PhDissertationTitle: "Title of the dissertation"
+  PhDefenseSlides: /pdfs/team/....pdf           adds the link "Defense slides" after the title
+  FirstPosition: "Position, organization"       shown as "First position after PhD"
+
+Internships come from the news posts. In the post about an internship:
+  internships:
+   - "Name as on this page | Host | Summer 2026"
+A post about two internships has two such lines. An internship shows in the row of a PhD alumnus or alumna on this page
+and, for every person, on the person's own page (see _layouts/member.html), with a link to the post.
+The name has to be the "title:" of the person's file, letter for letter.
+{% endcomment %}
+{% assign n_phd = 0 %}{% assign n_other = 0 %}{% for member in site.categories.people %}{% if member.rolePI != true and member.alumni == true %}{% if member.position contains 'Ph.D.' %}{% assign n_phd = n_phd | plus: 1 %}{% else %}{% assign n_other = n_other | plus: 1 %}{% endif %}{% endif %}{% endfor %}
+{% capture all_ints %}{% for post in site.categories.news %}{% for line in post.internships %}{{ line }}|{{ post.url }}@@{% endfor %}{% endfor %}{% endcapture %}{% assign all_ints = all_ints | split: '@@' %}
 
 
 <div class="row">
@@ -17,10 +42,17 @@ categories:
 	</div>
 </div>
 
+<nav class="pp-jump" aria-label="On this page">
+	<a class="button button-line" href="#pi">Principal Investigator</a>
+	<a class="button button-line" href="#current">Current Members</a>
+	<a class="button button-line" href="#phd-alumni">PhD Alumni</a>
+	<a class="button button-line" href="#other-alumni">Other Alumni</a>
+</nav>
+
 
 <br>
 
-<div class="row">
+<div class="row" id="pi">
 	<div class="col-lg-12">
 		<div class="title">
 			Principal Investigator
@@ -61,7 +93,7 @@ categories:
 <div class="bigspacer"></div>
 
 
-<div class="row">
+<div class="row" id="current">
 	<div class="col-lg-12">
 		<div class="title">
 			Current Members
@@ -101,55 +133,59 @@ categories:
 <div class="bigspacer"></div>
 
 
-<div class="row">
+<div class="row" id="phd-alumni">
 	<div class="col-lg-12">
 		<div class="title">
 			PhD Alumni
 		</div>
-		6 PhD graduates
+		{{ n_phd }} PhD graduates
 	</div>
 </div>
 
 <div class="spacer"></div>
 
-{% for member in site.categories.people %}
-	{% if member.rolePI != true %}
-	{% if member.alumni == true %}
-	{% if member.position contains 'Ph.D.' %}
-    {% cycle 'add rows 2': '<div class="row">', '', '' %}
-		<div class="col-lg-4 memberbox">
-			<div class="media">
-  				
-  				<a class="pull-left" href="{{ member.url }}">
-    				<img width=120 class="mr-3" src="{{ member.image }}">
-  				</a>
-  				
- 			 	<div class="media-body">
-    				<div class="smallhead media-heading"><a href="{{ member.url }}" class="off">{{ member.title }}</a></div>
-    				<p class="note when">{{ member.time }}, <span class="keep-together">{{ member.position }}</span></p>
-    				<p class="note">{{ member.index }}</p>
-  				</div>
-			</div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows 2': '', '', '</div>' %}
-    {% endif %}
-    {% endif %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows 2': '', '</div>', '</div>' %}
-
-
-<div class="bigspacer"></div>
-<div class="bigspacer"></div>
-<div class="bigspacer"></div>
-
+<!-- PhD alumni: one full row for each, the newest graduate first. On the left the entry as in the other lists;
+		 beside it the dissertation, the internships and the first position after the PhD (see the note at the top of this file). -->
 <div class="row">
+	<div class="col-lg-12">
+		<div class="pa-list">{% for member in site.categories.people %}{% if member.rolePI != true and member.alumni == true and member.position contains 'Ph.D.' %}{% assign m_title = member.title | strip %}{% assign n_ints = 0 %}{% capture ints %}{% for item in all_ints %}{% assign parts = item | split: '|' %}{% assign who = parts[0] | strip %}{% if who == m_title %}{% assign n_ints = n_ints | plus: 1 %}<span class="pa-line">{{ parts[1] | strip | escape }}, {{ parts[2] | strip | escape }} <a class="pa-link" href="{{ parts[3] | strip | escape }}" aria-label="News post: {{ who | escape }} at {{ parts[1] | strip | escape }}">News</a></span>{% endif %}{% endfor %}{% endcapture %}
+			<div class="pa-item">
+				<div class="memberbox pa-who">
+					<div class="media">
+						<a class="pull-left" href="{{ member.url }}">
+							<img width=120 class="mr-3" src="{{ member.image }}" alt="{{ member.title | strip | escape }}">
+						</a>
+						<div class="media-body">
+							<div class="smallhead media-heading"><a href="{{ member.url }}" class="off">{{ member.title }}</a></div>
+							<p class="note when">{{ member.time }}, <span class="keep-together">{{ member.position }}</span></p>
+							<p class="note">{{ member.index }}</p>
+						</div>
+					</div>
+				</div>
+				<dl class="pa-facts">{% if member.PhDissertationTitle and member.PhDissertationTitle != '' %}
+					<dt>Dissertation</dt>
+					<dd>{{ member.PhDissertationTitle | escape }}{% if member.PhDefenseSlides and member.PhDefenseSlides != '' %} <a class="pa-link" href="{{ member.PhDefenseSlides }}" target="_blank" rel="noopener" aria-label="Defense slides of {{ member.title | strip | escape }} (PDF)">Defense slides</a>{% endif %}</dd>{% endif %}{% if n_ints > 0 %}
+					<dt>{% if n_ints > 1 %}Internships{% else %}Internship{% endif %}</dt>
+					<dd>{{ ints }}</dd>{% endif %}{% if member.FirstPosition and member.FirstPosition != '' %}
+					<dt>First position after PhD</dt>
+					<dd>{{ member.FirstPosition | escape }}</dd>{% endif %}
+				</dl>
+			</div>{% endif %}{% endfor %}
+		</div>
+	</div>
+</div>
+
+
+<div class="bigspacer"></div>
+<div class="bigspacer"></div>
+<div class="bigspacer"></div>
+
+<div class="row" id="other-alumni">
 	<div class="col-lg-12">
 		<div class="title">
 			Other Alumni
 		</div>
-		12 other students
+		{{ n_other }} other students
 	</div>
 </div>
 

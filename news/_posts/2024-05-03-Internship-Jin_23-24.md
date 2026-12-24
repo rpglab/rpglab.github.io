@@ -4,6 +4,8 @@ title: Transmission Analysis Internship Experience for Jin Lu in 2023-2024
 time: 2024-05-03
 link: 
 description: "Jin completed his internship as a Transmission Planning Associate at Apex Clean Energy from Summer 2023 to Spring 2024."
+internships:
+ - "Jin Lu | Apex Clean Energy | Summer 2023 to Spring 2024"
 ---
 
 <div class="smallhead" style="font-size:20px;">

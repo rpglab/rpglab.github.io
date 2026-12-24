@@ -4,6 +4,8 @@ title: Academia Internship Experience for Cunzhi Zhao in 2023 Spring
 time: 2023-05-15
 link: 
 description: "Cunzhi completed his Spring internship as an undergraduate-level class Instructor at McNeese State University."
+internships:
+ - "Cunzhi Zhao | McNeese State University | Spring 2023"
 ---
 
 <div class="smallhead" style="font-size:20px;">

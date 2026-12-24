@@ -4,6 +4,9 @@ title: NREL Internship Experience for Arun Venkatesh Ramesh in 2022 Summer
 time: 2022-08-19
 link: 
 description: "Arun completed his summer internship with National Renewable Energy Lab (NREL) in this summer. He previously interned with Electric Power Research institute (EPRI) in Summer 2021."
+internships:
+ - "Arun Venkatesh Ramesh | National Renewable Energy Laboratory (NREL) | Summer 2022"
+ - "Arun Venkatesh Ramesh | Electric Power Research Institute (EPRI) | Summer 2021"
 ---
 
 <div class="smallhead" style="font-size:20px;">
