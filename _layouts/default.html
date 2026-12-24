@@ -95,7 +95,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 		</div>
 	</header>
 
-	<main class="container page" id="content">
+	{% comment %} A page with "full_width: true" in its front matter lays out its own bands from edge to edge (the home page). {% endcomment %}<main class="{% unless page.full_width %}container {% endunless %}page{% if page.full_width %} page-wide{% endif %}" id="content">
 
 	{{ content }}
 

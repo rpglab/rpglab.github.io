@@ -1,344 +1,185 @@
 ---
 layout: default
 title: Renewable Power Grid Lab
+full_width: true
 categories:
  - home
 ---
+{% comment %}
+	HOME PAGE
+	The four numbers, the latest publications and the news fill themselves in from the posts,
+	so nothing here needs editing when a paper, a resource or a news item is added.
+	Edited by hand: the wording, and the four featured resources (the "tile" blocks).
+	The numbers count the resources by their "type": Dataset, any type with "Code" in it, Course, Documents.
+{% endcomment %}
+{% assign n_data = 0 %}{% assign n_code = 0 %}{% assign n_course = 0 %}{% assign n_guide = 0 %}
+{% for r in site.categories.resources %}{% if r.type == 'Dataset' %}{% assign n_data = n_data | plus: 1 %}{% elsif r.type == 'Course' %}{% assign n_course = n_course | plus: 1 %}{% elsif r.type == 'Documents' %}{% assign n_guide = n_guide | plus: 1 %}{% elsif r.type contains 'Code' %}{% assign n_code = n_code | plus: 1 %}{% endif %}{% endfor %}
+{% assign n_open = n_data | plus: n_code | plus: n_course | plus: n_guide %}
 
-<div class="row">
-	<div class="col-lg-12">
-		<!--<object class="pull-left biglogo" data="/images/logo.svg" type="image/svg+xml"></object>-->
-		<object class="pull-left" data="/images/Logo_RPGLab_v2.png" type="image/svg+xml"></object>
-		<div class="bigtitle logobox">
-			Renewable Power Grid Lab
+<!-- First screen: headline, and the lab's TX-123BT grid -->
+<section class="home-hero">
+	<div class="container hero">
+		<div class="hero-text">
+			<h1 class="hero-h"><span class="hero-h1">Advancing renewable power grids</span> <span class="hero-h2">through physics, optimization, and AI</span></h1>
+			<p class="hero-intro">We study how to plan and operate reliable power grids with growing renewable generation, energy storage, and electricity demand from electric vehicles and data centers. Our work spans bulk power systems, distribution systems, and microgrids.</p>
+			<p class="hero-cta">
+				<a class="button button-red" href="#research">Explore our research</a>
+				<a class="button button-line" href="#open"><span class="wide-only">Open data, code and courses</span><span class="narrow-only">Open resources</span></a>
+			</p>
+			<p class="hero-pi">Led by <a href="/people/Xingpeng-Li/">Dr. Xingpeng Li</a>, Associate Professor. Part of the <a href="https://pemses.ece.uh.edu/" target="_blank" rel="noopener" title="Power Electronics, Microgrids &amp; Subsea Electrical Systems Center">PEMSEC</a> center at UH.</p>
 		</div>
+		<figure class="hero-fig">
+			<img src="/images/home/tx-123bt-grid.svg" width="600" height="571" alt="Outline of Texas with the buses and transmission lines of the lab's TX-123BT synthetic grid">
+			<figcaption>
+				<ul class="legend">
+					<li><span class="dot dot-ren" aria-hidden="true"></span>Wind and solar buses</li>
+					<li><span class="dot dot-gen" aria-hidden="true"></span>Other generation</li>
+					<li><span class="dot dot-load" aria-hidden="true"></span>Load buses</li>
+				</ul>
+				<p><strong>TX-123BT</strong>: our open synthetic Texas power grid, with 123 buses and five years of hourly profiles. <a href="/resources/TX-123BT/">Explore the dataset</a></p>
+			</figcaption>
+		</figure>
 	</div>
-</div>
+</section>
 
-
-<!--<div class="row">
-	<div class="col-lg-4">
-			Search This Website:
-			<script async src="https://cse.google.com/cse.js?cx=a24f629f7847f9eed"></script>
-			<div class="gcse-search"></div>
+<!-- Four numbers, counted from the resource posts -->
+<section class="home-stats">
+	<div class="container stats">
+		<a class="stat" href="/resources/"><b>{{ n_data }}</b><span>Open datasets</span></a>
+		<a class="stat" href="/resources/"><b>{{ n_code }}</b><span>Open-source code packages</span></a>
+		<a class="stat" href="/resources/"><b>{{ n_course }}</b><span>Open graduate courses</span></a>
+		<a class="stat" href="/resources/"><b>{{ n_guide }}</b><span>Technical guides</span></a>
 	</div>
-</div>-->
+</section>
 
-<!--<div class="bigspacer"></div>-->
-<!--      <p style="color:black; font-size:18px;"> -->
-
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="smallhead">
-      <p>
-	    Our overall research goal is to promote <a style="color:blue;"><b>Renewable</b> energy-dominated future <b>Power Grids</b></a>, i.e. Renewable Power Grids (RPG). 
-      </p>
-      <p>
-        The RPG Lab led by <a class="" href="/people/Xingpeng-Li/">Dr. Xingpeng Li</a> at the <a class="" href="https://www.ece.uh.edu/" target="_blank">University of Houston (UH)</a> conducts cutting-edge cross-discipline research focusing on bulk power systems and microgrids. We leverage sophisticated methods in the areas of optimization, network science, data science and machine learning to advance power energy systems. 
-		 </p>
-      <p>
-		The RPG Lab is part of the Power Electronics, Microgrids & Subsea Electrical Systems Center <a class="" href="https://pemses.ece.uh.edu/" target="_blank">(PEMSEC)</a> at UH. 
-
-      </p>
+<!-- Research: two directions on one foundation -->
+<section class="home-research" id="research">
+	<div class="container">
+		<div class="sec-head">
+			<h2 class="sec-title">Research</h2>
+			<p class="sec-sub">Two directions, built on one foundation, across three kinds of power system.</p>
 		</div>
-	</div>
-</div>
-
-
-<div class="spacer"></div>
-<div class="spacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="head">
-			Miscellaneous
+		<div class="dir-grid">
+			<article class="dir">
+				<p class="eyebrow eyebrow-red">Direction</p>
+				<h3>AI for Power Systems</h3>
+				<p>How can AI make grid planning and operation faster and better informed, without giving up security?</p>
+			</article>
+			<article class="dir">
+				<p class="eyebrow eyebrow-red">Direction</p>
+				<h3>Power Systems for AI</h3>
+				<p>How can power systems reliably serve the electricity demand of AI?</p>
+			</article>
 		</div>
-		<div class="spacer"></div>
-	</div>
-</div>
-
-
-<div class="row">
-	<div class="col-lg-12 reduced-gutter">
-		<div class="pad-left">
-			<ul class="list-inline">
-				{% for page in site.categories.misc %}
-				<li class="footernav list-inline-item">
-					<i class="fa fa-angle-right"></i> <a class="" style="font-size:18px;" href="{{ page.url }}">{{ page.title }}  </a>
-				</li>
-				{% endfor %}
-		<!--		<li class="footernav list-inline-item">
-					<i class="fa fa-angle-right"></i> <a class="off" href="/talks/">Talks</a>
-				</li>
-				<li class="footernav list-inline-item">
-					<i class="fa fa-angle-right"></i> <a class="off" href="http://www.fredhutch.org/">Fred Hutch</a>
-				</li>  -->
+		<article class="found">
+			<div class="found-text">
+				<p class="eyebrow">Foundation</p>
+				<h3>Power System Foundations</h3>
+				<p>What does it take to plan and operate a reliable renewable power grid?</p>
+			</div>
+			<div class="found-fig">
+				<img src="/images/home/power-system.svg" width="480" height="170" loading="lazy" alt="Drawing of a power system in three parts: wind turbines, solar panels, a power plant and a transmission line; a substation, feeder, homes and an electric vehicle; and a microgrid with solar panels and a battery. Wind, solar and storage are drawn in red.">
+			</div>
+			<ul class="found-parts">
+				<li>Bulk Power Systems</li>
+				<li>Distribution Systems</li>
+				<li>Microgrids &amp; On-Site Power</li>
 			</ul>
-		</div>
+		</article>
 	</div>
-</div>
+</section>
 
-To search our website, you can use "Ctrl + F" on any webpage or enter key words below (Ad alert):
-<div class="spacer"></div>
-<form action="https://www.google.com/cse">
-	<input type="submit" name="sa" value="Google our website">
-	<input type="hidden" name="cx" value="166420269f1234898">
-	<input type="text" name="q" style="width: 520px;">
-</form>
-<div class="spacer"></div>
-
-
-<div class="bigspacer"></div>
-<div class="spacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="head">
-			<a class="off" href="/papers/">Publications</a>
+<!-- Open resources: four featured ones, chosen by hand -->
+<section class="home-open" id="open">
+	<div class="container">
+		<div class="sec-head">
+			<h2 class="sec-title">Open data, code and courses</h2>
+			<p class="sec-sub">{{ n_open }} open resources, most under a CC BY 4.0 license.</p>
 		</div>
-		<div class="spacer"></div>
+		<div class="tile-grid">
+			<article class="tile">
+				<p class="kind">Dataset</p>
+				<h3>TX-123BT: synthetic Texas power system</h3>
+				<p class="tile-text">A <span class="keep-together">123-bus</span>, 345 kV backbone grid with five years of hourly load, wind, solar and line rating profiles.</p>
+				<a class="tile-link" href="/resources/TX-123BT/" aria-label="Open the TX-123BT dataset">Open the dataset</a>
+			</article>
+			<article class="tile">
+				<p class="kind">Open course</p>
+				<h3>ECE 6378: Machine Learning with Applications in Power Systems</h3>
+				<p class="tile-text">27 lectures with editable slides and recordings, Python homework with code and data, quizzes, exams and a course project.</p>
+				<a class="tile-link" href="/resources/ECE6378-ML4PS/" aria-label="Open the ECE 6378 course">Open the course</a>
+			</article>
+			<article class="tile">
+				<p class="kind">Guide</p>
+				<h3>Grid operational models: SCUC and OPF formulations</h3>
+				<p class="tile-text">Multiple formulation variations of SCUC and OPF models, presented and explained.</p>
+				<a class="tile-link" href="/resources/SCUC-OPF-Model-Variations/" aria-label="Read the SCUC and OPF guide">Read the guide</a>
+			</article>
+			<article class="tile">
+				<p class="kind">Python code</p>
+				<h3>Feasibility Layer Aided ML for SCUC</h3>
+				<p class="tile-text">Machine learning predicts generator commitments to speed up <span class="keep-together">day-ahead</span> energy scheduling (SCUC), and a feasibility layer keeps the solutions physically feasible. From our IEEE Transactions on Power Systems paper.</p>
+				<a class="tile-link" href="/resources/FL-ML-R-SCUC_Python/" aria-label="Get the Feasibility Layer Aided ML for SCUC code">Get the code</a>
+			</article>
+		</div>
+		<p class="more-links"><a href="/resources/">All {{ n_open }} open resources</a> <a href="/resources/Papers-with-codes-data/">Papers with code or data</a></p>
 	</div>
-</div>
+</section>
 
-<div class="row">
-	{% for paper in site.categories.papers limit:8 %}
-	<div class="col-lg-3 reduced-gutter">
-		<div class="pad-left">
-			<div class="note">
-				<i class="fa fa-print fa-fw"></i>
-				<a class="off" style="font-size:18px;" href="{{ paper.url }}">
-				{{ paper.title }}
-				</a>
+<!-- The newest papers and news, taken from the posts -->
+<section class="home-latest" id="latest">
+	<div class="container">
+		<div class="latest">
+			<div class="latest-col">
+				<h2 class="sec-title sec-title-s">Latest publications</h2>
+				{% for paper in site.categories.papers limit:4 %}
+				<div class="item">
+					<a class="item-title" href="{{ paper.url }}">{{ paper.title }}</a>
+					<p class="meta-line">{{ paper.ref }} <span class="keep-together">{% if paper.arxiv %}<a href="{{ paper.arxiv }}" target="_blank" rel="noopener">arXiv</a>{% endif %}{% if paper.arxiv and paper.doi %} · {% endif %}{% if paper.doi %}<a href="https://doi.org/{{ paper.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}</span></p>
+				</div>
+				{% endfor %}
+				<a class="more" href="/papers/">All {{ site.categories.papers | size }} publications</a>
 			</div>
-			<div class="smallspacer"></div>
-			<div class="smallnote">
-				Posted/published on
-				{{ paper.date | date: "%-b %d, %Y" }}
+			<div class="latest-col">
+				<h2 class="sec-title sec-title-s">News</h2>
+				{% for newsitem in site.categories.news limit:5 %}
+				<div class="item">
+					<p class="meta-line">{{ newsitem.date | date: "%B %-d, %Y" }}</p>
+					<a class="item-title" href="{{ newsitem.url }}">{{ newsitem.title }}</a>
+				</div>
+				{% endfor %}
+				<a class="more" href="/news/">All news</a>
 			</div>
-			<div class="bigspacer"></div>
 		</div>
+
+		<!-- The search of the old home page, kept until the site has its own search -->
+		<form class="home-search" action="https://www.google.com/cse" role="search">
+			<label for="home-q">Search this website</label>
+			<input type="hidden" name="cx" value="166420269f1234898">
+			<input type="text" id="home-q" name="q">
+			<input type="submit" name="sa" value="Search with Google">
+			<small>The results open on Google, which shows ads above them.</small>
+		</form>
 	</div>
-	{% endfor %}
-</div>
+</section>
 
-
-<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="head">
-			<a class="off" href="/resources/">Resources</a>
-		</div>
-		<div class="spacer"></div>
-	</div>
-</div>
-
-<div class="row">
-	{% for resource in site.categories.resources limit:8 %}
-	<div class="col-lg-3 reduced-gutter">
-		<div class="pad-left">
-			<div class="note">
-				<i class="fa fa-check-square"></i>
-				<a class="off" style="font-size:18px;" href="{{ resource.url }}">
-				{{ resource.title }}
-				</a>
+<!-- Join -->
+<section class="home-join" id="join">
+	<div class="container join">
+		<div class="join-text">
+			<div>
+				<h2>Join the lab</h2>
+				<p>Prospective PhD students, visiting scholars and collaborators: see what we look for and how to reach us.</p>
 			</div>
-			<div class="smallspacer"></div>
-			<div class="smallnote">
-				Posted on
-				{{ resource.date | date: "%-b %d, %Y" }}
-			</div>
-			<div class="bigspacer"></div>
+			<p class="join-cta">
+				<a class="button button-white" href="/misc/Prospective-Students/">Prospective students</a>
+				<a class="button button-ghost" href="/misc/Visiting-Scholars/">Visiting scholars</a>
+				<a class="button button-ghost" href="/misc/Contact/">Contact</a>
+			</p>
 		</div>
+		<figure class="join-photo">
+			<img src="/images/home/lab-2025-pesgm.jpg" width="960" height="640" loading="lazy" alt="Nine lab members and alumni standing in front of the conference sign">
+			<figcaption>Lab members and alumni at the 2025 IEEE PES General Meeting in Austin</figcaption>
+		</figure>
 	</div>
-	{% endfor %}
-</div>
-
-
-<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="head">
-			<a class="off" href="/news/">News</a>
-		</div>
-		<div class="spacer"></div>
-	</div>
-</div>
-
-<div class="row">
-	{% for newsitem in site.categories.news limit:8 %}
-	<div class="col-lg-3 reduced-gutter">
-		<div class="pad-left">
-			<div class="note">
-				<i class="fa fa-flag"></i>
-				<a class="off" style="font-size:18px;" href="{{ newsitem.url }}">
-				{{ newsitem.title }}
-				</a>
-			</div>
-			<div class="smallspacer"></div>
-			<div class="smallnote">
-				Posted on
-				{{ newsitem.date | date: "%-b %d, %Y" }}
-			</div>
-			<div class="bigspacer"></div>
-		</div>
-	</div>
-	{% endfor %}
-</div>
-
-
-<div class="spacer"></div>
-<div class="spacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="head">
-			<a class="off" href="/blog/">Blogs</a>
-		</div>
-		<div class="spacer"></div>
-	</div>
-</div>
-
-<div class="row">
-	{% for post in site.categories.blog limit:8 %}
-
-	{% for member in site.categories.people %}
-		{% if member.title == post.author %}
-			{% assign author = member %}
-		{% endif %}
-	{% endfor %}
-
-	<div class="col-lg-3 reduced-gutter">
-		<div class="pad-left">
-			<div class="note">
-<!--				<i class="fa fa-comments fa-fw" style="color:red"></i>-->
-				<i class="fa fa-comments fa-fw"></i>
-				<a class="off" style="font-size:18px;" href="{{ post.url }}">
-				{{ post.title }}
-				</a>
-			</div>
-			<div class="smallspacer"></div>
-			<div class="smallnote">
-				Posted on
-				{{ post.date | date: "%-b %d, %Y" }}
-        {% if post.author %}
-        by <a class="off" href="
-          {% for member in site.categories.people %}
-            {% if member.title == post.author %}
-              {{ member.url }}
-            {% endif %}
-          {% endfor %}
-        ">
-        {{ post.author }}
-        </a>
-        {% endif %}
-        {% if post.authors %}
-        by
-        <a class="off" href="
-          {% for member in site.categories.people %}
-            {% if member.title == post.authors.first %}
-              {{ member.url }}
-            {% endif %}
-          {% endfor %}
-        ">
-        {{ post.authors.first }}
-        </a>
-        and
-        <a class="off" href="
-          {% for member in site.categories.people %}
-            {% if member.title == post.authors.last %}
-              {{ member.url }}
-            {% endif %}
-          {% endfor %}
-        ">
-        {{ post.authors.last }}
-        </a>
-        {% endif %}
-			</div>
-			<div class="bigspacer"></div>
-		</div>
-	</div>
-	{% endfor %}
-</div>
-
-
-<!--
-<div class="spacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="head">
-			<a class="off" href="/projects/">Active projects</a>
-		</div>
-		<div class="spacer"></div>
-	</div>
-</div>
-
-<div class="row">
-	{% for project in site.data.projects limit:4 %}
-	<div class="col-lg-3 reduced-gutter">
-		<div class="pad-left">
-			<div class="note">
-				<i class="fa fa-edit fa-fw"></i>
-				<a class="off" href="{{ project.url }}">
-				{{ project.title }} - {{ project.description }}
-				</a>
-			</div>
-			<div class="smallspacer"></div>
-			<div class="smallnote">
-				Updated
-				<a class="off" href="{{ project.commits.first.url }}">
-				{{ project.commits.first.date | date: "%-d %b %Y" }}
-				</a>
-				by
-				<a class="off" href="{{ project.commits.first.author_url }}">
-				{{ project.commits.first.author_login }}
-				</a>
-			</div>
-			<div class="bigspacer"></div>
-		</div>
-	</div>
-	{% endfor %}
-</div>
--->
-
-
-<div class="spacer"></div>
-<div class="spacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="head">
-			Website Structure
-		</div>
-		<div class="spacer"></div>
-	</div>
-</div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="smallhead">
-      <p>
-	    The <a class="" href="/people/">People</a> page lists all team members in the RPG Lab; each member has a unique profile webpage. 
-      </p>
-      <p>
-		The <a class="" href="/papers/">Publications</a> page lists all our published papers as well as papers that are under review. 
-      </p>
-      <p>
-		The <a class="" href="/resources/">Resources</a> page shares the data and codes we created. 
-      </p>
-      <p>
-		The <a class="" href="/news/">News</a> page posts the news about the RPG Lab. 
-      </p>
-      <p>
-		We also have a <a class="" href="/blog/">Blog</a> page for group and personal posts, and life beyond research.
-      </p>
-      <p>
-	    The 'Miscellaneous' above provides links to other pages in this website.
-      </p>
-		</div>
-	</div>
-</div>
-
+</section>
