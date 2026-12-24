@@ -1,353 +1,117 @@
 ---
 layout: default
 title: RPG Lab / Resources
+description: "Open resources of the Renewable Power Grid Lab: course materials, datasets, code and documents, with a search box and filters by type, research direction and lab member."
+full_width: true
 categories:
  - resources
 ---
+{% comment %}
+Resources page. Every resource file in resources/_posts/ becomes one row here; nothing on this page
+needs editing when a resource is added.
 
-<div class="row">
-	<div class="col-lg-12">
-		<div class="note">
-			<br>
-			This page shares the resources we created. Most, if not all, resources are under the open license "<a class="off" href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>".
-			<br>
-			<br>
-		</div>
-		<div class="note">
-			To see our facilities and equipment, please check <a class="" href="/misc/Facilities/">here for the "Facilities" page</a>.
-			<br>
-			<br>
-		</div>
+The rows stand under one heading for each "type" of the resource files, in the order of the three lists
+below (the type as the files write it, the heading, and the short name used in the page address).
+A resource with another type shows under "Other Resources" at the end.
+A resource of the type "OpenWork" (the list of papers with data or codes) is not a row: it is the line
+with a link near the top of the page.
+
+Each row carries what the filters need (see _includes/resource-row.html):
+  the type        from the resource's "type"
+  the research    direction and kind of power system: from the resource's paper, or from
+                  _data/research_resources.yml, or from a line "research:" in the resource file
+  the authors     the resource's "authors", for the lab member list
+  the search text title, authors, description, type, research and the name of the GitHub repository
+
+The filters and the search box are switched on by /js/list-filter.js. Without it the page shows the full list.
+{% endcomment %}
+{% assign type_names = 'Course|Dataset|AMPL Code|Java Code|Matlab Code|Python Code|Documents' | split: '|' %}
+{% assign type_heads = 'Course Materials|Datasets|AMPL Codes|Java Codes|Matlab Codes|Python Codes|Documents' | split: '|' %}
+{% assign type_keys = 'course|dataset|ampl|java|matlab|python|documents' | split: '|' %}
+{% assign n_all = 0 %}{% assign n_other = 0 %}{% for resource in site.categories.resources %}{% unless resource.type == 'OpenWork' %}{% assign n_all = n_all | plus: 1 %}{% unless type_names contains resource.type %}{% assign n_other = n_other | plus: 1 %}{% endunless %}{% endunless %}{% endfor %}
+
+<section class="pb-hero">
+	<div class="container">
+		<p class="eyebrow eyebrow-red">Resources</p>
+		<h1>Open data, code and courses</h1>
+		<p class="pb-lead">{{ n_all }} course materials, datasets, code packages and documents. Each title opens the resource's page with its description and downloads.</p>
+{% for resource in site.categories.resources %}{% if resource.type == 'OpenWork' %}		<p class="pb-also">Papers with open data or code: <a href="{{ resource.url }}">{{ resource.title }}</a></p>
+{% endif %}{% endfor %}		<p class="pb-note">This page shares the resources we created. Most, if not all, resources are under the open license "<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>".</p>
+		<p class="pb-note">To see our facilities and equipment, please check <a href="/misc/Facilities/">here for the "Facilities" page</a>.</p>
 	</div>
-</div>
+</section>
 
-To search our resources, you can use "Ctrl + F" or enter key words below (Ad alert):
-<form action="https://www.google.com/cse">
-	<input type="submit" name="sa" value="Google our resources">
-	<input type="hidden" name="cx" value="70f5a914c9d3b41ca">
-	<input type="text" name="q" style="width: 500px;">
-</form>
-<div class="spacer"></div>
-<div class="spacer"></div>
+<section class="pb-main">
+	<div class="container">
 
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="title">
-			<h1>Open Papers</h1>
-		</div>
-      <hr style="height:2px;border:none;color:#808088;background-color:#808088;" />
-	</div>
-</div>
-
-{% for resource in site.categories.resources %}
-	{% if resource.type == 'OpenWork' %}
-    {% cycle 'add rows -1': '<div class="row">', '', '' %}
-		<div class="col-lg-12 memberbox">
-			<div class="media">		  				
- 			 	<div class="media-body">
-    				<div class="head media-heading"><a href="{{ resource.url }}" class="off">{{resource.title}}</a></div>
-    				<p class="smallhead mb-1">{{ resource.time | date: "%-b %d, %Y" }} - {{ resource.description }}.</p>
-  				</div>
+		<!-- The filters. Hidden until /js/list-filter.js switches them on. -->
+		<form class="pb-filters" id="pb-filters" role="search" aria-label="Filter the resources" data-noun="resources" hidden>
+			<div class="pb-f-top pb-f-top-2">
+				<div class="pb-field pb-field-q">
+					<label for="pb-q">Find a resource</label>
+					<input type="search" id="pb-q" placeholder="Title, author or keyword" autocomplete="off" spellcheck="false">
+				</div>
+				<div class="pb-field">
+					<label for="pb-member">Lab member</label>
+					<select id="pb-member" data-key="member">
+						<option value="">Anyone</option>
+						{% for member in site.categories.people %}<option value="{{ member.title | strip | escape }}">{{ member.title | strip }}</option>
+						{% endfor %}
+					</select>
+				</div>
 			</div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows -1': '', '', '</div>' %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows -1': '', '</div>', '</div>' %}
+			<details class="pb-more" id="pb-more">
+				<summary>Type, research and system</summary>
+				<div class="pb-f-row" role="group" aria-label="Type of resource">
+					<span class="pb-lab">Type</span>
+					<button type="button" class="pb-pill" data-key="type" data-value="" aria-pressed="true">All</button>
+					{% for type_name in type_names %}{% assign type_n = site.categories.resources | where: 'type', type_name | size %}{% if type_n > 0 %}<button type="button" class="pb-pill" data-key="type" data-value="{{ type_keys[forloop.index0] }}" aria-pressed="false">{{ type_heads[forloop.index0] }}</button>
+					{% endif %}{% endfor %}{% if n_other > 0 %}<button type="button" class="pb-pill" data-key="type" data-value="other" aria-pressed="false">Other Resources</button>{% endif %}
+				</div>
+				<div class="pb-f-row" role="group" aria-label="Research direction">
+					<span class="pb-lab">Research</span>
+					<button type="button" class="pb-pill" data-key="research" data-value="" aria-pressed="true">All</button>
+					<button type="button" class="pb-pill" data-key="research" data-value="ai-for-power-systems" aria-pressed="false">AI for Power Systems</button>
+					<button type="button" class="pb-pill" data-key="research" data-value="power-systems-for-ai" aria-pressed="false">Power Systems for AI</button>
+					<button type="button" class="pb-pill" data-key="research" data-value="foundations" aria-pressed="false">Power System Foundations</button>
+				</div>
+				<div class="pb-f-row" role="group" aria-label="Kind of power system">
+					<span class="pb-lab">System</span>
+					<button type="button" class="pb-pill" data-key="system" data-in="research" data-value="" aria-pressed="true">All</button>
+					<button type="button" class="pb-pill" data-key="system" data-in="research" data-value="bulk" aria-pressed="false">Bulk Power Systems</button>
+					<button type="button" class="pb-pill" data-key="system" data-in="research" data-value="distribution" aria-pressed="false">Distribution Systems</button>
+					<button type="button" class="pb-pill" data-key="system" data-in="research" data-value="microgrids" aria-pressed="false">Microgrids &amp; On-Site Power</button>
+					<button type="button" class="pb-pill" data-key="system" data-in="research" data-value="across" aria-pressed="false">Across systems</button>
+				</div>
+			</details>
+		</form>
 
-
-<div class="bigspacer"></div>
-
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="title">
-			<h1>Course Materials</h1>
+		<div class="pb-status">
+			<p class="pb-count" id="pb-count" aria-live="polite">{{ n_all }} resources</p>
+			<button type="button" class="pb-clear" id="pb-clear" hidden>Clear all filters</button>
 		</div>
-      <hr style="height:2px;border:none;color:#808088;background-color:#808088;" />
-	</div>
-</div>
+		<p class="pb-none" id="pb-none" hidden>No resource matches these filters. Clear a filter to see more.</p>
 
-{% for resource in site.categories.resources %}
-	{% if resource.type == 'Course' %}
-    {% cycle 'add rows 0': '<div class="row">', '', '' %}
-		<div class="col-lg-12 memberbox">
-			<div class="media">		  				
- 			 	<div class="media-body">
-    				<div class="head media-heading"><a href="{{ resource.url }}" class="off">{{resource.title}}</a></div>
-    				<p class="smallhead mb-1">{{ resource.time | date: "%-b %d, %Y" }} - {{ resource.description }}.</p>
-<!--     				<p class="smallhead mb-1">Brief description: {{ resource.description }}.</p>      -->
-<!--    				<p class="note">Posted/updated on: {{ resource.time | date: "%-b %d, %Y" }}</p>   -->
-  				</div>
+		<!-- The list: one heading for each type, one row for each resource, in the order of the files' dates, the newest first -->
+		<div class="pb-results" id="pb-results">
+{% for type_name in type_names %}{% assign r_type = type_keys[forloop.index0] %}{% assign type_n = site.categories.resources | where: 'type', type_name | size %}{% if type_n > 0 %}			<div class="pb-group" data-type="{{ r_type }}">
+				<h2 id="{{ r_type }}">{{ type_heads[forloop.index0] }}</h2>
+				<a class="pb-up" href="#content">Back to the top</a>
 			</div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows 0': '', '', '</div>' %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows 0': '', '</div>', '</div>' %}
-
-
-<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="title">
-			<h1>Datasets</h1>
-		</div>
-      <hr style="height:2px;border:none;color:#808088;background-color:#808088;" />
-	</div>
-</div>
-
-{% for resource in site.categories.resources %}
-	{% if resource.type == 'Dataset' %}
-    {% cycle 'add rows 5': '<div class="row">', '', '' %}
-		<div class="col-lg-12 memberbox">
-			<div class="media">		  				
- 			 	<div class="media-body">
-    				<div class="head media-heading"><a href="{{ resource.url }}" class="off">{{ resource.title }}</a></div>
-    				<p class="smallhead mb-1">{{ resource.time | date: "%-b %d, %Y" }} - {{ resource.description }}</p>
-<!--    				<p class="smallhead mb-1">Brief description: {{ resource.description }}</p>       -->
-<!--    				<p class="note">Posted/updated on: {{ resource.time | date: "%-b %d, %Y" }}</p>   -->
-  				</div>
+			<ul class="pb-list" data-type="{{ r_type }}">{% for resource in site.categories.resources %}{% if resource.type == type_name %}{% include resource-row.html %}{% endif %}{% endfor %}			</ul>
+{% endif %}{% endfor %}{% if n_other > 0 %}{% assign r_type = 'other' %}			<div class="pb-group" data-type="other">
+				<h2 id="other">Other Resources</h2>
+				<a class="pb-up" href="#content">Back to the top</a>
 			</div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows 5': '', '', '</div>' %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows 5': '', '</div>', '</div>' %}
+			<ul class="pb-list" data-type="other">{% for resource in site.categories.resources %}{% unless resource.type == 'OpenWork' or type_names contains resource.type %}{% include resource-row.html %}{% endunless %}{% endfor %}			</ul>
+{% endif %}		</div>
 
-
-
-<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="title">
-			<h1>AMPL Codes</h1>
-		</div>
-      <hr style="height:2px;border:none;color:#808088;background-color:#808088;" />
-	</div>
-</div>
-
-{% for resource in site.categories.resources %}
-	{% if resource.type == 'AMPL Code' %}
-    {% cycle 'add rows 1': '<div class="row">', '', '' %}
-		<div class="col-lg-12 memberbox">
-			<div class="media">		  				
- 			 	<div class="media-body">
-    				<div class="head media-heading"><a href="{{ resource.url }}" class="off">{{ resource.title }}</a></div>
-    				<p class="smallhead mb-1">{{ resource.time | date: "%-b %d, %Y" }} - {{ resource.description }}</p>
-<!--    				<p class="smallhead mb-1">Brief description: {{ resource.description }}</p>       -->
-<!--    				<p class="note">Posted/updated on: {{ resource.time | date: "%-b %d, %Y" }}</p>   -->
-  				</div>
-			</div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows 1': '', '', '</div>' %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows 1': '', '</div>', '</div>' %}
-
-
-<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="title">
-			<h1>Java Codes</h1>
-		</div>
-      <hr style="height:2px;border:none;color:#808088;background-color:#808088;" />
-	</div>
-</div>
-
-{% for resource in site.categories.resources %}
-	{% if resource.type == 'Java Code' %}
-    {% cycle 'add rows 2': '<div class="row">', '', '' %}
-		<div class="col-lg-12 memberbox">
-			<div class="media">		  				
- 			 	<div class="media-body">
-    				<div class="head media-heading"><a href="{{ resource.url }}" class="off">{{ resource.title }}</a></div>
-    				<p class="smallhead mb-1">{{ resource.time | date: "%-b %d, %Y" }} - {{ resource.description }}</p>
-<!--    				<p class="smallhead mb-1">Brief description: {{ resource.description }}</p>       -->
-<!--    				<p class="note">Posted/updated on: {{ resource.time | date: "%-b %d, %Y" }}</p>   -->
-  				</div>
-			</div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows 2': '', '', '</div>' %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows 2': '', '</div>', '</div>' %}
-
-
-<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="title">
-			<h1>Matlab Codes</h1>
-		</div>
-      <hr style="height:2px;border:none;color:#808088;background-color:#808088;" />
-	</div>
-</div>
-
-{% for resource in site.categories.resources %}
-	{% if resource.type == 'Matlab Code' %}
-    {% cycle 'add rows 3': '<div class="row">', '', '' %}
-		<div class="col-lg-12 memberbox">
-			<div class="media">		  				
- 			 	<div class="media-body">
-    				<div class="head media-heading"><a href="{{ resource.url }}" class="off">{{ resource.title }}</a></div>
-    				<p class="smallhead mb-1">{{ resource.time | date: "%-b %d, %Y" }} - {{ resource.description }}</p>
-<!--    				<p class="smallhead mb-1">Brief description: {{ resource.description }}</p>       -->
-<!--    				<p class="note">Posted/updated on: {{ resource.time | date: "%-b %d, %Y" }}</p>   -->
-  				</div>
-			</div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows 3': '', '', '</div>' %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows 3': '', '</div>', '</div>' %}
-
-
-<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="title">
-			<h1>Python Codes</h1>
-		</div>
-      <hr style="height:2px;border:none;color:#808088;background-color:#808088;" />
-	</div>
-</div>
-
-{% for resource in site.categories.resources %}
-	{% if resource.type == 'Python Code' %}
-    {% cycle 'add rows 4': '<div class="row">', '', '' %}
-		<div class="col-lg-12 memberbox">
-			<div class="media">		  				
- 			 	<div class="media-body">
-    				<div class="head media-heading"><a href="{{ resource.url }}" class="off">{{ resource.title }}</a></div>
-    				<p class="smallhead mb-1">{{ resource.time | date: "%-b %d, %Y" }} - {{ resource.description }}</p>
-<!--    				<p class="smallhead mb-1">Brief description: {{ resource.description }}</p>       -->
-<!--    				<p class="note">Posted/updated on: {{ resource.time | date: "%-b %d, %Y" }}</p>   -->
-  				</div>
-			</div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows 4': '', '', '</div>' %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows 4': '', '</div>', '</div>' %}
-
-
-
-
-<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="title">
-			<h1>Documents</h1>
-		</div>
-      <hr style="height:2px;border:none;color:#808088;background-color:#808088;" />
-	</div>
-</div>
-
-{% for resource in site.categories.resources %}
-	{% if resource.type == 'Documents' %}
-    {% cycle 'add rows 6': '<div class="row">', '', '' %}
-		<div class="col-lg-12 memberbox">
-			<div class="media">		  				
- 			 	<div class="media-body">
-    				<div class="head media-heading"><a href="{{ resource.url }}" class="off">{{ resource.title }}</a></div>
-    				<p class="smallhead mb-1">{{ resource.time | date: "%-b %d, %Y" }} - {{ resource.description }}</p>
-<!--    				<p class="smallhead mb-1">Brief description: {{ resource.description }}</p>       -->
-<!--    				<p class="note">Posted/updated on: {{ resource.time | date: "%-b %d, %Y" }}</p>   -->
-  				</div>
-			</div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows 6': '', '', '</div>' %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows 6': '', '</div>', '</div>' %}
-
-
-<!--
-<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="title">
-			<h1>Datasets</h1>
-		</div>
-      <hr style="height:2px;border:none;color:#808088;background-color:#808088;" />
-	</div>
-</div>
-
-{% for resource in site.categories.resources %}
-	{% if resource.type == 'Datasets' %}
-    {% cycle 'add rows 5': '<div class="row">', '', '' %}
-		<div class="col-lg-12 memberbox">
-			<div class="media">		  				
- 			 	<div class="media-body">
-    				<div class="head media-heading"><a href="{{ resource.url }}" class="off">{{ resource.title }}</a></div>
-    				<p class="smallhead mb-1">{{ resource.time | date: "%-b %d, %Y" }} - {{ resource.description }}</p>
-<!--    				<p class="smallhead mb-1">Brief description: {{ resource.description }}</p>       -->
-<!--    				<p class="note">Posted/updated on: {{ resource.time | date: "%-b %d, %Y" }}</p>   -->
-<!--  				</div>
-			</div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows 5': '', '', '</div>' %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows 5': '', '</div>', '</div>' %} -->
-
-
-
-
-<div class="bigspacer"></div>
-<p class="note">**If any link is "404", please feel free to let us know and we will be happy to fix it.</p>
-<p class="note">**Our group is finalizing and cleaning up some of our work for public release now. More codes and data will be shared in near future. Please check back.</p>
-
-
-
-<div class="bigspacer"></div>
-
-<br>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div id="scroll" class="centered-pills">
-			<ul class="nav nav-pills note">
-				<li role="presentation">
-					<a class="off" href="/resources/">
-						<i class="fa fa-chevron-up fa-fw"></i> Back to top
-					</a>
-				</li>
-			</ul>
+		<div class="pb-foot">
+			<p>**If any link is "404", please feel free to let us know and we will be happy to fix it.</p>
+			<p>**Our group is finalizing and cleaning up some of our work for public release now. More codes and data will be shared in near future. Please check back.</p>
+			<p>The author(s) do not make any warranty for the accuracy, completeness, or usefulness of any information disclosed; and the author(s) assume no liability or responsibility for any errors or omissions for the information (data/code/results etc) disclosed.</p>
 		</div>
 	</div>
-</div>
+</section>
 
-<!-- Infinite scroll -->
-<script async src="/js/infinite-scroll.js"></script>
-
-
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="note">
-			<br>
-			The author(s) do not make any warranty for the accuracy, completeness, or usefulness of any information disclosed; and the author(s) assume no liability or responsibility for any errors or omissions for the information (data/code/results etc) disclosed.
-		</div>
-	</div>
-</div>
-
+<script src="/js/list-filter.js" defer></script>

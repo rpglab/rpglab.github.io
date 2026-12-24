@@ -1,0 +1,44 @@
+# Research placement of the resources that have no paper. Used by the Resources page (/resources/)
+# for its "Research" and "System" filters and for the label under each resource.
+#
+# Most resources need no line here:
+#   A resource that names its paper (a line "paper: /papers/.../" in the resource file) takes that
+#   paper's placement from research.yml, next to this file.
+#
+# One line per resource:   name-in-the-resource's-address: [direction, system]
+#   The name is the part of the address after /resources/, for example DCOPF-AMPL for /resources/DCOPF-AMPL/.
+#   direction: ai-for-power-systems, power-systems-for-ai or foundations
+#   system:    bulk, distribution, microgrids, or across (applies at two or more scales)
+# A resource that should also be found under a second system names it too, for example
+# [foundations, across, microgrids]. Its label then names each.
+#
+# A resource can carry the same list in its own file instead, as a line
+#   research: [foundations, bulk]
+# in the top part of the resource file. A line in the resource file wins over its paper and over this list.
+#
+# A general tool has no line and shows without a research label. Today these are the two logging
+# packages, the two Linux notes and Power System Academia 101.
+
+
+# Power System Foundations / Bulk Power Systems
+DCOPF-AMPL:                           [foundations, bulk]
+N-1_SCUC-AMPL:                        [foundations, bulk]
+LR-MS-UC-AMPL:                        [foundations, bulk]
+LR-SUC-AMPL:                          [foundations, bulk]
+FDPF_Matlab:                          [foundations, bulk]
+PSSERAW-Loader-Java:                  [foundations, bulk]
+GRTOS-Java:                           [foundations, bulk]
+PSSE-DynSim-Fault-Doc:                [foundations, bulk]
+SCUC-OPF-Model-Variations:            [foundations, bulk]
+ECE6379-PSOM:                         [foundations, bulk]
+ECE6379-PSOM-AMPL_Sample_Codes:       [foundations, bulk]
+ECE6379-PSOM-Python_Sample_Codes:     [foundations, bulk]
+
+# Power System Foundations / Across systems, and also under each of the three systems:
+# the smart grid course and its sample codes cover bulk system operation, the demand side, DER and microgrids
+ECE6327-SGS:                          [foundations, across, bulk, distribution, microgrids]
+ECE6327-SGS-AMPL_Sample_Codes:        [foundations, across, bulk, distribution, microgrids]
+ECE6327-SGS-Python_Sample_Codes:      [foundations, across, bulk, distribution, microgrids]
+
+# AI for Power Systems and Power System Foundations / Across systems, and also under each of the three systems
+ECE6378-ML4PS:                        [ai-for-power-systems, foundations, across, bulk, distribution, microgrids]

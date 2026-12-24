@@ -601,3 +601,37 @@ main.page-wide + .site-ftr { margin-top: 0; }
   .pb-year h2 { font-size: 23px; }
   .pb-title { font-size: 17px; }
 }
+
+/* ==========================================================================
+   Resources page (/resources/)
+   The same rows and filters as the Publications page (the rules above), under a
+   heading for each type of resource. The filters are switched on by
+   /js/list-filter.js; without it the page shows the full list.
+   ========================================================================== */
+
+/* The line that points to the list of papers with data or codes */
+.pb-also { max-width: 52em; margin: 14px 0 2px; font-size: 17px; line-height: 1.45; color: #3A3F42; }
+.pb-also a { font-weight: 600; }
+/* A filter box with two fields: the search box and one list */
+.pb-f-top-2 { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
+/* A heading of the list; the same look as a year heading of the Publications page */
+.pb-group { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 34px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.pb-group h2 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.012em; scroll-margin-top: 12px; }
+/* The description under a title, and the authors and date in the last line */
+.pb-desc { max-width: 60em; margin: 0; font-size: 15.5px; line-height: 1.5; color: #3A3F42; }
+.pb-by { color: var(--ink-2); }
+/* The notes under the list */
+.pb-foot { margin-top: 30px; }
+.pb-foot p { max-width: 62em; margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+@media (max-width: 991.98px) {
+  .pb-f-top-2 { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
+  .pb-f-top-2 .pb-field-q { grid-column: auto; }
+}
+@media (max-width: 767.98px) {
+  .pb-also { font-size: 16px; }
+  .pb-group h2 { font-size: 23px; }
+}
+@media (max-width: 575.98px) {
+  .pb-f-top-2 { grid-template-columns: minmax(0, 1fr); }
+}
