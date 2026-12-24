@@ -82,7 +82,7 @@ categories:
   				</a>
  			 	<div class="media-body">
     				<div class="smallhead mb-1"><a href="{{ member.url }}" class="off">{{ member.title }}</a></div>
-    				{{ member.time }}, {{ member.position }}
+    				<div class="when">{{ member.time }}, <span class="keep-together">{{ member.position }}</span></div>
     				<p class="note" style="margin-top: 0.6em">{{ member.index }}</p>
 					<div class="bigspacer"></div>
   				</div>
@@ -125,7 +125,7 @@ categories:
   				
  			 	<div class="media-body">
     				<div class="smallhead media-heading"><a href="{{ member.url }}" class="off">{{ member.title }}</a></div>
-    				<p class="note">{{ member.time }}, {{ member.position }}</p>
+    				<p class="note when">{{ member.time }}, <span class="keep-together">{{ member.position }}</span></p>
     				<p class="note">{{ member.index }}</p>
   				</div>
 			</div>
@@ -168,7 +168,7 @@ categories:
   				
  			 	<div class="media-body">
     				<div class="smallhead media-heading"><a href="{{ member.url }}" class="off">{{ member.title }}</a></div>
-    				<p class="note">{{ member.time }}, {{ member.position }}</p>
+    				<p class="note when">{{ member.time }}, <span class="keep-together">{{ member.position }}</span></p>
     				<p class="note">{{ member.index }}</p>
   				</div>
 			</div>

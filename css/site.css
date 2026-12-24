@@ -1,0 +1,207 @@
+/* RPG Lab website: styles of the 2026 look.
+   Plain CSS on purpose. It is served exactly as written, with no build step, so the
+   local preview and the live site always get the same file.
+   It is loaded after style.css (Bootstrap 4.6, Font Awesome and the older custom rules)
+   and changes the typeface, sizes and colors, and styles the new header and footer. */
+
+/* ---------- Typeface: Source Sans 3, served from this site (SIL Open Font License) ---------- */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/css/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/css/fonts/source-sans-3-latin-wght-italic.woff2") format("woff2");
+}
+
+:root {
+  --red: #C8102E;        /* University of Houston red, the one accent */
+  --red-dark: #9E0C24;
+  --ink: #1F2326;        /* text */
+  --ink-2: #54585A;      /* secondary text */
+  --line: #E4DFD9;
+  --line-2: #D8D2CB;
+  --ground: #F6F4F1;     /* warm grey */
+  --navy: #0B2638;
+  --navy-ink: #C5D6E0;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html { font-size: 16px; }
+body {
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--ink);
+  background: #FFFFFF;
+}
+p, li, td, th { font-weight: 400; }
+b, strong { font-weight: 700; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--sans);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+h1, .h1 { font-size: 30px; }
+h2, .h2 { font-size: 24px; }
+h3, .h3 { font-size: 20px; }
+h4, .h4 { font-size: 18px; }
+h5, .h5 { font-size: 17px; }
+h6, .h6 { font-size: 15px; }
+
+a { color: var(--red); }
+a:hover { color: var(--red-dark); }
+a.off { color: inherit; }
+a.off:hover { color: var(--red); text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 3px solid #1F6FEB; outline-offset: 2px; }
+
+hr { border: 0; border-top: 1px solid var(--line-2); }
+hr[style] { height: 1px !important; background-color: var(--line-2) !important; margin-top: 8px; }
+
+/* ---------- The older text classes, in the new sizes ---------- */
+.bigtitle { font-size: 40px; line-height: 1.15; font-weight: 700; }
+.title { font-size: 32px; line-height: 1.2; font-weight: 700; }
+.title h1 { font-size: 28px; margin: 0; }
+.bighead { font-size: 26px; line-height: 1.25; font-weight: 700; }
+.head { font-size: 21px; line-height: 1.3; font-weight: 600; }
+.smallhead { font-size: 17px; line-height: 1.5; font-weight: 400; }
+.note { font-size: 15.5px; line-height: 1.5; font-weight: 400; }
+.smallnote { font-size: 14px; line-height: 1.45; font-weight: 400; }
+.text-gray { color: #6B6F72; }
+.text-dark-gray { color: var(--ink-2); }
+
+/* Page bodies carried their own sizes (15 to 18 px) in the HTML; one size for all. */
+.post { font-size: 17px !important; line-height: 1.65; }
+.post .smallhead { font-size: 17px !important; }
+.post h2 { margin-top: 1.5em; margin-bottom: 0.45em; }
+.post h2:first-child { margin-top: 0; }
+.post li { margin-bottom: 0.2em; }
+
+/* Under a page title: authors, venue, date */
+.titlebox .smallhead { font-size: 18px; color: var(--ink-2); }
+
+/* Left column of paper, resource and people pages: small labels, visible links */
+.col-lg-3 > .smallhead,
+.glyphbox > .smallhead {
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.col-lg-3 > .smallhead a, .glyphbox > .smallhead a { color: var(--red); }
+.col-lg-3 .note a.off, .glyphbox .note a.off { color: var(--red); overflow-wrap: anywhere; }
+.col-lg-3 .note .fa, .glyphbox .note .fa { color: var(--ink-2); }
+.glyphbox .handlebox { font-size: 16px; color: var(--ink); height: auto; padding-bottom: 6px; }
+.glyphbox a.off:hover .handlebox { color: var(--red); }
+.col-lg-8 > .head { font-size: 24px !important; font-weight: 700; margin-top: 28px; }
+
+/* Lists of resources and news: a title and one line of description */
+.memberbox .head, .memberbox .head a { font-size: 20px; line-height: 1.3; font-weight: 600; }
+.memberbox p.smallhead { font-size: 16px; line-height: 1.5; font-weight: 400; color: var(--ink-2); }
+
+/* People page: an entry is a photo, the name, a "time, position" line and the research interests */
+.memberbox div.smallhead { margin-bottom: 4px; }
+.memberbox div.smallhead, .memberbox div.smallhead a { font-size: 17px; line-height: 1.35; font-weight: 600; }
+.memberbox p.note { line-height: 1.35; color: var(--ink-2); margin-bottom: 2px; }
+.memberbox .when, .memberbox p.note.when { font-size: 15.5px; line-height: 1.4; font-weight: 400; color: var(--ink); margin: 0; }
+.memberbox p.note.when { margin-bottom: 0.6em; }
+/* A piece of a line that stays together. When it does not fit at the end of a line it moves to the
+   next line as a whole: "PhD Student" is not split, and a second period "(ii) ..." starts its own line. */
+.keep-together { display: inline-block; }
+
+/* List of papers */
+.paperbox .smallhead, .paperbox .smallhead a { font-size: 17px; line-height: 1.35; font-weight: 600; }
+.paperbox p.note { color: var(--ink-2); }
+.row > .col-md-12 > h1 { font-size: 28px; margin: 18px 0 0; }
+
+/* Pills (blog "all posts / archive", "back to top") */
+.nav-pills .nav-link.active, .nav-pills .nav-link.active:hover, .nav-pills .show > .nav-link { background-color: var(--red); color: #FFFFFF; }
+.nav-pills .nav-link { border-radius: 4px; }
+
+.btn-primary { background-color: var(--red); border-color: var(--red); }
+.btn-primary:hover, .btn-primary:focus { background-color: var(--red-dark); border-color: var(--red-dark); }
+
+/* ---------- Header ---------- */
+.skip-link { position: absolute; left: -9999px; top: 0; background: #FFFFFF; color: var(--ink); padding: 8px 12px; z-index: 10; }
+.skip-link:focus { left: 8px; top: 8px; }
+
+.uh-bar { background: var(--red); color: #FFFFFF; font-size: 13px; line-height: 1.3; padding: 5px 0; }
+.uh-bar a, .uh-bar a:hover { color: #FFFFFF; }
+
+.site-hdr { background: #FFFFFF; border-bottom: 1px solid var(--line); }
+.hdr-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 28px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+.brand:hover { color: var(--ink); text-decoration: none; }
+.brand img { display: block; flex: none; width: 45px; height: 44px; max-width: none; }
+.brand-t { display: flex; flex-direction: column; }
+.brand-n { font-size: 25px; line-height: 1.1; font-weight: 700; }
+.brand-s { font-size: 13px; line-height: 1.3; color: var(--ink-2); white-space: nowrap; }
+
+.site-nav { display: flex; align-items: center; gap: 26px; font-size: 16px; font-weight: 600; }
+.site-nav a { color: var(--ink); padding: 6px 0 4px; border-bottom: 2px solid transparent; }
+.site-nav a:hover { color: var(--red); text-decoration: none; }
+.site-nav a[aria-current="page"] { color: var(--red); border-bottom-color: var(--red); }
+
+.menu-btn {
+  display: none; align-items: center; gap: 8px;
+  font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink);
+  background: #FFFFFF; border: 1px solid var(--ink-2); border-radius: 4px; padding: 7px 14px; cursor: pointer;
+}
+.menu-btn svg { display: block; }
+
+@media (max-width: 991.98px) {
+  .menu-btn { display: inline-flex; }
+  .site-nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; margin-top: 10px; border-top: 1px solid var(--line); }
+  .site-hdr.open .site-nav { display: flex; }
+  .site-nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .site-nav a[aria-current="page"] { border-bottom-color: var(--line); }
+}
+@media (max-width: 479.98px) {
+  .uh-long { display: none; }
+  .brand-s { display: none; }
+  .brand img { width: 41px; height: 40px; }
+}
+
+/* ---------- Nothing may be wider than a phone screen ---------- */
+main.page { overflow-wrap: break-word; }
+main.page input { max-width: 100%; }
+.post a, .note a { overflow-wrap: anywhere; }
+.post table { display: block; max-width: 100%; overflow-x: auto; }
+.post img, .post iframe, .post video { max-width: 100%; }
+
+/* ---------- Page area (the footer stays at the bottom of the window on short pages) ---------- */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main.page { flex: 1 0 auto; padding-top: 32px; padding-bottom: 8px; }
+.site-ftr { flex-shrink: 0; }
+
+/* ---------- Footer ---------- */
+.site-ftr { background: var(--navy); color: var(--navy-ink); font-size: 15px; line-height: 1.6; margin-top: 64px; padding: 34px 0 38px; }
+.site-ftr a { color: #FFFFFF; text-decoration: underline; }
+.site-ftr a:hover { color: #FFFFFF; text-decoration-thickness: 2px; }
+.ftr-row { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px 40px; }
+.ftr-name { color: #FFFFFF; font-weight: 700; }
+.ftr-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+
+/* ---------- Map page ---------- */
+.visitor-map { max-width: 640px; margin: 8px 0 12px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 575.98px) {
+  body { font-size: 16.5px; }
+  .bigtitle { font-size: 31px; }
+  .title { font-size: 26px; }
+  .titlebox { min-width: 0; }
+  main.page { padding-top: 24px; }
+  .site-ftr { margin-top: 48px; }
+}
