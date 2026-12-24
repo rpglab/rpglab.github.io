@@ -1,0 +1,18 @@
+{% comment %}
+Two papers side by side on the Research page: a foundation paper and the paper that followed from it.
+Called as: {% include research-pair.html from="XLI-QX-SOPFwNR" to="ThuanP-GNN-NR-OPF" label="AI for Power Systems" %}
+"from" and "to" are the names in the papers' addresses (/papers/<name>/). Titles and venues come from the paper files.
+{% endcomment %}{% capture rs_from %}/papers/{{ include.from }}/{% endcapture %}{% capture rs_to %}/papers/{{ include.to }}/{% endcapture %}
+<div class="rs-pair">
+	{% for paper in site.categories.papers %}{% if paper.url == rs_from %}<div class="rs-pc rs-pc-from">
+		<span class="rs-meta">Foundation</span>
+		<a href="{{ paper.url }}">{{ paper.title }}</a>
+		<span class="rs-meta">{{ paper.ref }}</span>
+	</div>{% endif %}{% endfor %}
+	<div class="rs-arrow" aria-hidden="true">&rarr;</div>
+	{% for paper in site.categories.papers %}{% if paper.url == rs_to %}<div class="rs-pc rs-pc-to">
+		<span class="rs-tag">{{ include.label }}</span>
+		<a href="{{ paper.url }}">{{ paper.title }}</a>
+		<span class="rs-meta">{{ paper.ref }}</span>
+	</div>{% endif %}{% endfor %}
+</div>

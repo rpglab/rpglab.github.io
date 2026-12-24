@@ -365,3 +365,164 @@ main.page-wide + .site-ftr { margin-top: 0; }
   .wide-only { display: none; }
   .narrow-only { display: inline; }
 }
+
+/* The home page's research block links to the Research page */
+.dir h3 a, .found h3 a { color: inherit; text-decoration: none; }
+.dir h3 a:hover, .found h3 a:hover { color: var(--red); text-decoration: underline; }
+.home-research .more-links { margin-top: 22px; }
+
+
+/* ==========================================================================
+   Research page (/research/)
+   Bands from edge to edge, as on the home page. The paper lists and the numbers
+   are made by the page from the paper files.
+   ========================================================================== */
+
+.rs-hero { background: var(--ground); border-bottom: 1px solid var(--line-2); padding: 40px 0 44px; }
+.rs-hero h1 { margin: 12px 0 0; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; font-weight: 700; letter-spacing: -0.012em; text-wrap: balance; }
+.rs-hero .accent { color: var(--red); }
+.rs-lead { max-width: 44em; margin: 16px 0 0; font-size: 20px; line-height: 1.5; color: #3A3F42; }
+.rs-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.rs-jump .button { min-height: 44px; padding: 0 16px; font-size: 16px; }
+
+.rs-meta { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.rs-kicker { margin: 0 0 10px; font-size: 13px; line-height: 1.4; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.rs-dir h2, .rs-evo h2 { margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -0.012em; }
+
+/* The nine cells */
+.rs-glance { padding: 44px 0 52px; }
+.rs-map-wrap { margin-top: 14px; }
+.rs-map { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.rs-map th, .rs-map td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line-2); background: #FFFFFF; }
+.rs-map thead th { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--ink-2); }
+.rs-map tbody th { width: 21%; font-size: 18px; line-height: 1.3; font-weight: 700; letter-spacing: -0.012em; }
+.rs-map tbody th a, .rs-map td a { color: var(--ink); text-decoration: none; }
+.rs-map td a { display: block; }
+.rs-map a:hover { color: var(--red); text-decoration: underline; }
+.rs-map .n { display: block; padding-top: 4px; font-size: 14px; color: var(--ink-2); }
+.rs-map tr.f th, .rs-map tr.f td { background: var(--ground); }
+.rs-note { max-width: 52em; margin: 14px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+
+/* A direction, or the foundation: a coloured band with its name, text and drawing, then one block for each
+   kind of power system. The band stays at the top of the window while its section is read, so a reader
+   who scrolls fast always sees which of the three parts they are in. Red, navy and grey are the key. */
+.rs-dir { padding: 0 0 52px; }
+.rs-dir > .container { padding-top: 40px; }
+.rs-found { background: var(--ground); }
+.rs-band { position: sticky; top: 0; z-index: 4; color: #FFFFFF; }
+.rs-band .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; min-height: 56px; padding-top: 8px; padding-bottom: 8px; }
+.rs-dir .rs-band h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.012em; color: inherit; }
+.rs-band-kind { font-size: 13px; line-height: 1.4; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+.rs-band-nav { display: flex; gap: 4px 20px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.rs-band-nav a, .rs-band-nav a:hover { color: inherit; }
+.rs-band-nav a { text-decoration: none; opacity: 0.92; }
+.rs-band-nav a:hover { text-decoration: underline; opacity: 1; }
+.rs-ai .rs-band, .rs-key-ai { background: var(--red); }
+.rs-dc .rs-band, .rs-key-dc { background: var(--navy); }
+.rs-fd .rs-band, .rs-key-fd { background: #54585A; }
+.rs-key { flex: none; width: 10px; height: 10px; margin-right: 9px; border-radius: 2px; }
+.rs-map tr.k-ai th { box-shadow: inset 4px 0 0 var(--red); }
+.rs-map tr.k-dc th { box-shadow: inset 4px 0 0 var(--navy); }
+.rs-map tr.k-fd th { box-shadow: inset 4px 0 0 #54585A; }
+.rs-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px 48px; align-items: start; margin-bottom: 28px; }
+.rs-intro-text { display: flex; flex-direction: column; gap: 13px; }
+.rs-intro-text p { margin: 0; }
+.rs-tagline { font-weight: 600; color: var(--red-dark); }
+.rs-found .rs-tagline { color: var(--ink-2); }
+.rs-q { font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: -0.012em; }
+.rs-fig { margin: 0; padding: 18px 18px 16px; border: 1px solid var(--line-2); border-radius: 4px; background: #FFFFFF; }
+.rs-fig img { display: block; width: 100%; height: auto; }
+.rs-fig-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; margin-top: 10px; text-align: center; font-size: 13px; line-height: 1.3; font-weight: 700; color: #3A3F42; }
+.rs-fig figcaption { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-2); font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+
+.rs-dom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 10px 48px; padding: 24px 0; border-top: 1px solid var(--line-2); scroll-margin-top: 64px; }
+/* The three kinds of power system of a section stand side by side, like a row of the nine cells.
+   Their headings and their lists line up across the columns (subgrid; without it they still read well). */
+.rs-doms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; border-top: 2px solid var(--ink-2); }
+.rs-ai .rs-doms { border-top-color: var(--red); }
+.rs-dc .rs-doms { border-top-color: var(--navy); }
+.rs-doms > .rs-dom { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 2; gap: 14px 0; padding: 22px 28px 6px 0; border-top: 0; }
+.rs-doms > .rs-dom + .rs-dom { padding-left: 28px; border-left: 1px solid var(--line-2); }
+.rs-doms > .rs-dom:last-child { padding-right: 0; }
+.rs-doms .rs-list { padding-top: 16px; border-top: 1px solid var(--line-2); }
+/* "Across systems" keeps the whole width: heading on the left, its papers in two columns */
+.rs-dom-wide .rs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; align-items: start; }
+.rs-dom-wide .rs-list > .rs-item { border-top: 0; padding-top: 0; }
+.rs-dom-wide .rs-more { grid-column: 1 / -1; }
+.rs-dom-head { display: flex; flex-direction: column; gap: 8px; }
+.rs-dom-head h3 { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -0.012em; }
+.rs-count { font-weight: 600; }
+.rs-item { display: flex; flex-direction: column; gap: 5px; padding: 15px 0; border-top: 1px solid var(--line-2); }
+.rs-list > .rs-item:first-child { border-top: 0; padding-top: 0; }
+.rs-item-title { font-weight: 600; line-height: 1.35; color: var(--ink); text-decoration: none; }
+.rs-item-title:hover { color: var(--red); text-decoration: underline; }
+.rs-more { border-top: 1px solid var(--line-2); }
+.rs-more > summary { padding: 13px 0; font-weight: 600; color: var(--red); cursor: pointer; }
+.rs-more > summary:hover { color: var(--red-dark); }
+.rs-more[open] > summary { color: var(--ink-2); }
+
+/* A selection of open resources: one column each, the kind of resource above its title,
+   so that every title starts at the same place. The link to all of them stands beside the heading. */
+.rs-open { margin-top: 4px; padding-top: 26px; border-top: 1px solid var(--line-2); }
+.rs-open-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 14px; }
+.rs-open-head .rs-kicker { margin: 0; }
+.rs-res-all { font-size: 15px; font-weight: 600; color: var(--red); text-decoration: none; }
+.rs-res-all:hover { color: var(--red-dark); text-decoration: underline; }
+.rs-res-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+.rs-res { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 16px 24px 2px 0; font-weight: 600; line-height: 1.35; color: var(--ink); text-decoration: none; }
+.rs-res + .rs-res { padding-left: 24px; border-left: 1px solid var(--line-2); }
+.rs-res:last-child { padding-right: 0; }
+.rs-res:hover .rs-res-title { color: var(--red); text-decoration: underline; }
+.rs-chip { padding: 1px 9px; border: 1px solid var(--ink-2); border-radius: 3px; background: #FFFFFF; font-size: 13px; line-height: 1.5; font-weight: 600; color: #3A3F42; white-space: nowrap; }
+
+/* Pairs of papers */
+.rs-evo { padding: 52px 0 64px; border-top: 1px solid var(--line-2); }
+.rs-evo h2 { margin-top: 10px; }
+.rs-evo-lead { max-width: 44em; margin: 12px 0 0; }
+.rs-evo .rs-kicker { margin-top: 32px; }
+.rs-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px 14px; align-items: stretch; margin-top: 10px; }
+.rs-pc { display: flex; flex-direction: column; gap: 4px; padding: 15px 18px; border: 1px solid var(--line-2); border-radius: 4px; }
+.rs-pc-from { background: var(--ground); }
+.rs-pc-to { border-left: 4px solid var(--red); }
+.rs-pc a { font-weight: 600; line-height: 1.35; color: var(--ink); text-decoration: none; }
+.rs-pc a:hover { color: var(--red); text-decoration: underline; }
+.rs-tag { font-size: 15px; line-height: 1.45; font-weight: 600; color: var(--red-dark); }
+.rs-arrow { align-self: center; font-size: 22px; line-height: 1; color: var(--ink-2); }
+
+@media (max-width: 991.98px) {
+  .rs-intro { grid-template-columns: minmax(0, 1fr); }
+  .rs-dom { grid-template-columns: minmax(0, 1fr); }
+  .rs-doms { grid-template-columns: minmax(0, 1fr); }
+  .rs-doms > .rs-dom, .rs-doms > .rs-dom:last-child { padding: 22px 0 6px; }
+  .rs-doms > .rs-dom + .rs-dom { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-2); }
+  .rs-dom-wide .rs-list { grid-template-columns: minmax(0, 1fr); }
+  .rs-dom-wide .rs-list > .rs-item + .rs-item { border-top: 1px solid var(--line-2); padding-top: 15px; }
+  .rs-res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; border-top: 0; }
+  .rs-res, .rs-res + .rs-res, .rs-res:last-child { padding: 14px 0; border-left: 0; border-top: 1px solid var(--line-2); }
+}
+@media (max-width: 767.98px) {
+  .rs-hero { padding: 28px 0 32px; }
+  .rs-lead { font-size: 18px; }
+  .rs-glance { padding: 32px 0 36px; }
+  .rs-dir { padding: 0 0 36px; }
+  .rs-dir > .container { padding-top: 28px; }
+  .rs-band .container { min-height: 48px; }
+  .rs-dir .rs-band h2 { font-size: 20px; }
+  .rs-band-nav { display: none; }
+  .rs-dom { scroll-margin-top: 58px; }
+  .rs-evo { padding: 36px 0 44px; }
+  .rs-dir h2, .rs-evo h2 { font-size: 28px; }
+  .rs-q { font-size: 20px; }
+  /* The nine cells become three cards, each with its three kinds of power system */
+  .rs-map, .rs-map tbody, .rs-map tr, .rs-map th, .rs-map td { display: block; }
+  .rs-map thead { display: none; }
+  .rs-map tbody tr { margin-bottom: 14px; border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; }
+  .rs-map tbody th { width: auto; }
+  .rs-map td:last-child { border-bottom: 0; }
+  .rs-map td::before { content: attr(data-label); display: block; padding-bottom: 3px; font-size: 12.5px; line-height: 1.4; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+  .rs-pair { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 14px; }
+  .rs-arrow { justify-self: center; transform: rotate(90deg); }
+}
+@media (max-width: 575.98px) {
+  .rs-res-grid { grid-template-columns: minmax(0, 1fr); }
+}

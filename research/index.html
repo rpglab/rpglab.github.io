@@ -1,0 +1,334 @@
+---
+layout: default
+title: RPG Lab / Research
+description: "Research of the Renewable Power Grid Lab: AI for power systems and power systems for AI, built on power system foundations, across bulk power systems, distribution systems and microgrids."
+full_width: true
+categories:
+ - research
+---
+{% comment %}
+Research page. The lists and the numbers are made from the papers: nothing here needs editing when a paper is added.
+
+Where a paper goes is said in one place, the list _data/research.yml, with one line per paper, for example
+    Cunzhi-SNNBD: [ai-for-power-systems, microgrids, bulk]
+  direction: ai-for-power-systems, power-systems-for-ai or foundations
+  domain:    bulk, distribution, microgrids, or across (applies at two or more scales)
+A paper that names two domains or two directions is listed and counted in both.
+A paper file may carry the same list itself, as a line "research: [foundations, bulk]"; that line wins.
+A paper that is in neither place is not listed on this page.
+Which papers a block shows first, and how many, is said in _data/research_first.yml; the others follow, newest first.
+
+The texts of the sections are written here by hand.
+{% endcomment %}
+{% assign n_ai_b = 0 %}{% assign n_ai_d = 0 %}{% assign n_ai_m = 0 %}{% assign n_ai_x = 0 %}{% assign n_ai = 0 %}
+{% assign n_dc_b = 0 %}{% assign n_dc_d = 0 %}{% assign n_dc_m = 0 %}{% assign n_dc_x = 0 %}{% assign n_dc = 0 %}
+{% assign n_fd_b = 0 %}{% assign n_fd_d = 0 %}{% assign n_fd_m = 0 %}{% assign n_fd_x = 0 %}{% assign n_fd = 0 %}
+{% assign n_placed = 0 %}{% assign n_unplaced = 0 %}
+{% for paper in site.categories.papers %}
+	{% assign rs_tags = paper.research %}{% unless rs_tags %}{% assign rs_key = paper.url | remove: '/papers/' | remove: '/' %}{% assign rs_tags = site.data.research[rs_key] %}{% endunless %}
+	{% if rs_tags %}{% assign n_placed = n_placed | plus: 1 %}{% else %}{% assign n_unplaced = n_unplaced | plus: 1 %}{% endif %}
+	{% if rs_tags contains 'ai-for-power-systems' %}{% assign n_ai = n_ai | plus: 1 %}
+		{% if rs_tags contains 'bulk' %}{% assign n_ai_b = n_ai_b | plus: 1 %}{% endif %}
+		{% if rs_tags contains 'distribution' %}{% assign n_ai_d = n_ai_d | plus: 1 %}{% endif %}
+		{% if rs_tags contains 'microgrids' %}{% assign n_ai_m = n_ai_m | plus: 1 %}{% endif %}
+		{% if rs_tags contains 'across' %}{% assign n_ai_x = n_ai_x | plus: 1 %}{% endif %}
+	{% endif %}
+	{% if rs_tags contains 'power-systems-for-ai' %}{% assign n_dc = n_dc | plus: 1 %}
+		{% if rs_tags contains 'bulk' %}{% assign n_dc_b = n_dc_b | plus: 1 %}{% endif %}
+		{% if rs_tags contains 'distribution' %}{% assign n_dc_d = n_dc_d | plus: 1 %}{% endif %}
+		{% if rs_tags contains 'microgrids' %}{% assign n_dc_m = n_dc_m | plus: 1 %}{% endif %}
+		{% if rs_tags contains 'across' %}{% assign n_dc_x = n_dc_x | plus: 1 %}{% endif %}
+	{% endif %}
+	{% if rs_tags contains 'foundations' %}{% assign n_fd = n_fd | plus: 1 %}
+		{% if rs_tags contains 'bulk' %}{% assign n_fd_b = n_fd_b | plus: 1 %}{% endif %}
+		{% if rs_tags contains 'distribution' %}{% assign n_fd_d = n_fd_d | plus: 1 %}{% endif %}
+		{% if rs_tags contains 'microgrids' %}{% assign n_fd_m = n_fd_m | plus: 1 %}{% endif %}
+		{% if rs_tags contains 'across' %}{% assign n_fd_x = n_fd_x | plus: 1 %}{% endif %}
+	{% endif %}
+{% endfor %}
+{% assign n_across = n_ai_x | plus: n_dc_x | plus: n_fd_x %}
+{% comment %} The number of open resources, counted as on the home page: Dataset, any type with "Code" in it, Course, Documents. {% endcomment %}
+{% assign n_open = 0 %}{% for r in site.categories.resources %}{% if r.type == 'Dataset' or r.type == 'Course' or r.type == 'Documents' or r.type contains 'Code' %}{% assign n_open = n_open | plus: 1 %}{% endif %}{% endfor %}
+<!-- Papers placed on this page: {{ n_placed }}. Papers that are not placed: {{ n_unplaced }}. -->
+
+<section class="rs-hero">
+	<div class="container">
+		<p class="eyebrow eyebrow-red">Research</p>
+		<h1>Two research directions, <span class="accent">built on one foundation</span></h1>
+		<p class="rs-lead">Our foundation is physics-based modeling, simulation, and optimization of renewable power grids. On it we pursue two directions: AI-enhanced methods for power systems, and power systems that can reliably serve AI. Each is studied in bulk power systems, distribution systems, and microgrids.</p>
+		<nav class="rs-jump" aria-label="On this page">
+			<a class="button button-line" href="#ai-for-power-systems"><span class="rs-key rs-key-ai" aria-hidden="true"></span>AI for Power Systems</a>
+			<a class="button button-line" href="#power-systems-for-ai"><span class="rs-key rs-key-dc" aria-hidden="true"></span>Power Systems for AI</a>
+			<a class="button button-line" href="#foundations"><span class="rs-key rs-key-fd" aria-hidden="true"></span>Power System Foundations</a>
+			<a class="button button-line" href="#evolution">From foundation to directions</a>
+		</nav>
+	</div>
+</section>
+
+<!-- The nine cells: three rows of research, three kinds of power system. The numbers are counted from the paper files. -->
+<section class="rs-glance" id="glance">
+	<div class="container">
+		<p class="eyebrow eyebrow-red">Research at a glance</p>
+		<div class="rs-map-wrap">
+			<table class="rs-map">
+				<thead>
+					<tr><th scope="col"><span class="sr-only">Research</span></th><th scope="col">Bulk Power Systems</th><th scope="col">Distribution Systems</th><th scope="col">Microgrids &amp; On-Site Power</th></tr>
+				</thead>
+				<tbody>
+					<tr class="k-ai">
+						<th scope="row"><a href="#ai-for-power-systems">AI for Power Systems</a></th>
+						<td data-label="Bulk Power Systems"><a href="#ai-for-power-systems-bulk">Learning-assisted unit commitment and optimal power flow, frequency security, forecasting</a><span class="n">{{ n_ai_b }} {% if n_ai_b == 1 %}paper{% else %}papers{% endif %}</span></td>
+						<td data-label="Distribution Systems"><a href="#ai-for-power-systems-distribution">Load forecasting, fault location, cable degradation, EV charging demand estimation</a><span class="n">{{ n_ai_d }} {% if n_ai_d == 1 %}paper{% else %}papers{% endif %}</span></td>
+						<td data-label="Microgrids &amp; On-Site Power"><a href="#ai-for-power-systems-microgrids">Battery degradation prediction, learning-embedded scheduling, net-load forecasting</a><span class="n">{{ n_ai_m }} {% if n_ai_m == 1 %}paper{% else %}papers{% endif %}</span></td>
+					</tr>
+					<tr class="k-dc">
+						<th scope="row"><a href="#power-systems-for-ai">Power Systems for AI</a></th>
+						<td data-label="Bulk Power Systems"><a href="#power-systems-for-ai-bulk">Hyperscale data centers: hosting capacity, workload flexibility, system expansion, EMT dynamics</a><span class="n">{{ n_dc_b }} {% if n_dc_b == 1 %}paper{% else %}papers{% endif %}</span></td>
+						<td data-label="Distribution Systems"><a href="#power-systems-for-ai-distribution">Edge data centers: hosting capacity and workload flexibility</a><span class="n">{{ n_dc_d }} {% if n_dc_d == 1 %}paper{% else %}papers{% endif %}</span></td>
+						<td data-label="Microgrids &amp; On-Site Power"><a href="#power-systems-for-ai-microgrids">On-site solar and storage, flexible computing, interconnection capacity</a><span class="n">{{ n_dc_m }} {% if n_dc_m == 1 %}paper{% else %}papers{% endif %}</span></td>
+					</tr>
+					<tr class="f k-fd">
+						<th scope="row"><a href="#foundations">Power System Foundations</a></th>
+						<td data-label="Bulk Power Systems"><a href="#foundations-bulk">Unit commitment, network optimization, expansion planning, frequency stability, markets</a><span class="n">{{ n_fd_b }} {% if n_fd_b == 1 %}paper{% else %}papers{% endif %}</span></td>
+						<td data-label="Distribution Systems"><a href="#foundations-distribution">EV integration, storage siting, network reinforcement, reconfiguration, voltage regulation</a><span class="n">{{ n_fd_d }} {% if n_fd_d == 1 %}paper{% else %}papers{% endif %}</span></td>
+						<td data-label="Microgrids &amp; On-Site Power"><a href="#foundations-microgrids">Optimal sizing, energy management, resilience, water-energy and offshore systems</a><span class="n">{{ n_fd_m }} {% if n_fd_m == 1 %}paper{% else %}papers{% endif %}</span></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="rs-note">The {{ n_placed }} papers on this site are placed here. A paper that covers two scales is counted in both. {{ n_across }} more apply across systems and are listed under their direction below.</p>
+	</div>
+</section>
+
+<section class="rs-dir rs-ai" id="ai-for-power-systems">
+	<div class="rs-band">
+		<div class="container">
+			<h2><span class="rs-band-kind">Direction 1</span> AI for Power Systems</h2>
+			<nav class="rs-band-nav" aria-label="Back to the overview"><a href="#glance">Research at a glance &uarr;</a></nav>
+		</div>
+	</div>
+	<div class="container">
+		<div class="rs-intro">
+			<div class="rs-intro-text">
+				<p class="rs-tagline">AI-enhanced grid planning and operation</p>
+				<p class="rs-q">How can AI make grid planning and operation faster and better informed, without giving up security?</p>
+				<p>We embed learning models in the optimization and simulation tools that plan and operate the grid: neural networks that reduce unit commitment and optimal power flow problems, learned frequency and battery degradation models placed inside scheduling, and forecasts of load, net load, and prices. Today this work uses machine learning, mainly deep learning. AI agents and language-model-based methods are planned.</p>
+				<p class="rs-meta">{{ n_ai }} papers</p>
+			</div>
+			<figure class="rs-fig">
+				<img src="/images/research/ai-for-power-systems.svg" width="480" height="170" loading="lazy" alt="Drawing of a power system in grey, with a neural network above it, linked by dotted lines to the transmission line, the distribution feeder and the microgrid.">
+				<div class="rs-fig-parts"><span>Bulk Power Systems</span><span>Distribution Systems</span><span>Microgrids &amp; On-Site Power</span></div>
+				<figcaption>Learning models are trained on data from the grid and placed inside the tools that plan and operate it.</figcaption>
+			</figure>
+		</div>
+
+		<!-- The three kinds of power system side by side, as in a row of the nine cells -->
+		<div class="rs-doms">
+		<div class="rs-dom" id="ai-for-power-systems-bulk">
+			<div class="rs-dom-head">
+				<h3>Bulk Power Systems</h3>
+				<p class="rs-meta">Machine learning for unit commitment, optimal power flow, frequency security, inertia estimation, and forecasting.</p>
+				<p class="rs-meta rs-count">{{ n_ai_b }} {% if n_ai_b == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="ai-for-power-systems" domain="bulk" %}
+		</div>
+		<div class="rs-dom" id="ai-for-power-systems-distribution">
+			<div class="rs-dom-head">
+				<h3>Distribution Systems</h3>
+				<p class="rs-meta">Machine learning and data-driven methods for load forecasting, fault location, cable degradation, and EV charging demand.</p>
+				<p class="rs-meta rs-count">{{ n_ai_d }} {% if n_ai_d == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="ai-for-power-systems" domain="distribution" %}
+		</div>
+		<div class="rs-dom" id="ai-for-power-systems-microgrids">
+			<div class="rs-dom-head">
+				<h3>Microgrids &amp; On-Site Power</h3>
+				<p class="rs-meta">Neural battery degradation models inside microgrid scheduling and sizing, and net-load forecasting.</p>
+				<p class="rs-meta rs-count">{{ n_ai_m }} {% if n_ai_m == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="ai-for-power-systems" domain="microgrids" %}
+		</div>
+		</div>
+		{% if n_ai_x > 0 %}
+		<div class="rs-dom rs-dom-wide" id="ai-for-power-systems-across">
+			<div class="rs-dom-head">
+				<h3>Across systems</h3>
+				<p class="rs-meta">Work that applies to systems at two or more scales.</p>
+				<p class="rs-meta rs-count">{{ n_ai_x }} {% if n_ai_x == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="ai-for-power-systems" domain="across" %}
+		</div>
+		{% endif %}
+
+		<div class="rs-open">
+			<div class="rs-open-head">
+				<h3 class="rs-kicker">Open data, code and courses: a selection</h3>
+				<a class="rs-res-all" href="/resources/">All {{ n_open }} open resources</a>
+			</div>
+			<div class="rs-res-grid">
+				<a class="rs-res" href="/resources/ECE6378-ML4PS/"><span class="rs-chip">Open course</span><span class="rs-res-title">ECE 6378: Machine Learning with Applications in Power Systems</span></a>
+				<a class="rs-res" href="/resources/FL-ML-R-SCUC_Python/"><span class="rs-chip">Python code</span><span class="rs-res-title">Feasibility Layer Aided ML for SCUC in Python</span></a>
+				<a class="rs-res" href="/resources/GNN-R-OPF_Python/"><span class="rs-chip">Python code</span><span class="rs-res-title">GNN for Reduced OPF in Python</span></a>
+				<a class="rs-res" href="/resources/BDNN-Training-Data/"><span class="rs-chip">Dataset</span><span class="rs-res-title">Learning-ready dataset for training a battery degradation neural network</span></a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="rs-dir rs-dc" id="power-systems-for-ai">
+	<div class="rs-band">
+		<div class="container">
+			<h2><span class="rs-band-kind">Direction 2</span> Power Systems for AI</h2>
+			<nav class="rs-band-nav" aria-label="Back to the overview"><a href="#glance">Research at a glance &uarr;</a></nav>
+		</div>
+	</div>
+	<div class="container">
+		<div class="rs-intro">
+			<div class="rs-intro-text">
+				<p class="rs-tagline">Grid integration of data centers</p>
+				<p class="rs-q">How can power systems reliably serve the electricity demand of AI?</p>
+				<p>We study where data centers can connect, how much load the grid can host, what their computing flexibility is worth to grid operation, and how on-site resources reduce the grid capacity they request. This direction applies our power system models directly.</p>
+				<p class="rs-meta">{{ n_dc }} papers</p>
+			</div>
+			<figure class="rs-fig">
+				<img src="/images/research/power-systems-for-ai.svg" width="480" height="170" loading="lazy" alt="Drawing of a power system in grey, with three data centers in red: a large one connected to the transmission line, a small one on the distribution feeder, and one inside the microgrid.">
+				<div class="rs-fig-parts"><span>Bulk Power Systems</span><span>Distribution Systems</span><span>Microgrids &amp; On-Site Power</span></div>
+				<figcaption>Data centers connect at every level: hyperscale campuses on the bulk system, edge sites on distribution feeders, and sites with their own solar and storage.</figcaption>
+			</figure>
+		</div>
+
+		<!-- The three kinds of power system side by side, as in a row of the nine cells -->
+		<div class="rs-doms">
+		<div class="rs-dom" id="power-systems-for-ai-bulk">
+			<div class="rs-dom-head">
+				<h3>Bulk Power Systems</h3>
+				<p class="rs-meta">Hosting capacity, siting, expansion planning, load flexibility, and electromagnetic transient studies for hyperscale data centers.</p>
+				<p class="rs-meta rs-count">{{ n_dc_b }} {% if n_dc_b == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="power-systems-for-ai" domain="bulk" %}
+		</div>
+		<div class="rs-dom" id="power-systems-for-ai-distribution">
+			<div class="rs-dom-head">
+				<h3>Distribution Systems</h3>
+				<p class="rs-meta">Hosting capacity and workload flexibility for edge data centers in distribution networks.</p>
+				<p class="rs-meta rs-count">{{ n_dc_d }} {% if n_dc_d == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="power-systems-for-ai" domain="distribution" %}
+		</div>
+		<div class="rs-dom" id="power-systems-for-ai-microgrids">
+			<div class="rs-dom-head">
+				<h3>Microgrids &amp; On-Site Power</h3>
+				<p class="rs-meta">On-site solar, storage, and flexible computing that reduce the grid capacity a data center requests.</p>
+				<p class="rs-meta rs-count">{{ n_dc_m }} {% if n_dc_m == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="power-systems-for-ai" domain="microgrids" %}
+		</div>
+		</div>
+		{% if n_dc_x > 0 %}
+		<div class="rs-dom rs-dom-wide" id="power-systems-for-ai-across">
+			<div class="rs-dom-head">
+				<h3>Across systems</h3>
+				<p class="rs-meta">Work that applies to systems at two or more scales.</p>
+				<p class="rs-meta rs-count">{{ n_dc_x }} {% if n_dc_x == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="power-systems-for-ai" domain="across" %}
+		</div>
+		{% endif %}
+	</div>
+</section>
+
+<section class="rs-dir rs-fd rs-found" id="foundations">
+	<div class="rs-band">
+		<div class="container">
+			<h2><span class="rs-band-kind">Foundation</span> Power System Foundations</h2>
+			<nav class="rs-band-nav" aria-label="Back to the overview"><a href="#glance">Research at a glance &uarr;</a></nav>
+		</div>
+	</div>
+	<div class="container">
+		<div class="rs-intro">
+			<div class="rs-intro-text">
+				<p class="rs-tagline">Physics-based modeling, simulation, and optimization</p>
+				<p class="rs-q">What does it take to plan and operate a reliable renewable power grid?</p>
+				<p>This is the long-running core of the lab: models, simulation tools, and optimization methods for the planning, operation, and stability of renewable power grids. It is an active research programme in its own right, and both directions above build on it.</p>
+				<p class="rs-meta">{{ n_fd }} papers</p>
+			</div>
+			<figure class="rs-fig">
+				<img src="/images/home/power-system.svg" width="480" height="170" loading="lazy" alt="Drawing of a power system in three parts: wind turbines, solar panels, a power plant and a transmission line; a substation, feeder, homes and an electric vehicle; and a microgrid with solar panels and a battery. Wind, solar and storage are drawn in red.">
+				<div class="rs-fig-parts"><span>Bulk Power Systems</span><span>Distribution Systems</span><span>Microgrids &amp; On-Site Power</span></div>
+				<figcaption>The system we model, simulate, and optimize: generation and transmission, distribution feeders, and microgrids.</figcaption>
+			</figure>
+		</div>
+
+		<!-- The three kinds of power system side by side, as in a row of the nine cells -->
+		<div class="rs-doms">
+		<div class="rs-dom" id="foundations-bulk">
+			<div class="rs-dom-head">
+				<h3>Bulk Power Systems</h3>
+				<p class="rs-meta">Scheduling, network flexibility, expansion planning, frequency stability, and markets for renewable-rich bulk power systems.</p>
+				<p class="rs-meta rs-count">{{ n_fd_b }} {% if n_fd_b == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="foundations" domain="bulk" %}
+		</div>
+		<div class="rs-dom" id="foundations-distribution">
+			<div class="rs-dom-head">
+				<h3>Distribution Systems</h3>
+				<p class="rs-meta">EV integration, storage siting, network reinforcement, reconfiguration, and voltage regulation in distribution systems.</p>
+				<p class="rs-meta rs-count">{{ n_fd_d }} {% if n_fd_d == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="foundations" domain="distribution" %}
+		</div>
+		<div class="rs-dom" id="foundations-microgrids">
+			<div class="rs-dom-head">
+				<h3>Microgrids &amp; On-Site Power</h3>
+				<p class="rs-meta">Sizing, energy management, and resilience for microgrids, water-energy systems, and offshore platforms.</p>
+				<p class="rs-meta rs-count">{{ n_fd_m }} {% if n_fd_m == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="foundations" domain="microgrids" %}
+		</div>
+		</div>
+		{% if n_fd_x > 0 %}
+		<div class="rs-dom rs-dom-wide" id="foundations-across">
+			<div class="rs-dom-head">
+				<h3>Across systems</h3>
+				<p class="rs-meta">Work that applies to systems at two or more scales.</p>
+				<p class="rs-meta rs-count">{{ n_fd_x }} {% if n_fd_x == 1 %}paper{% else %}papers{% endif %}</p>
+			</div>
+			{% include research-papers.html direction="foundations" domain="across" %}
+		</div>
+		{% endif %}
+
+		<div class="rs-open">
+			<div class="rs-open-head">
+				<h3 class="rs-kicker">Open data, code and courses: a selection</h3>
+				<a class="rs-res-all" href="/resources/">All {{ n_open }} open resources</a>
+			</div>
+			<div class="rs-res-grid">
+				<a class="rs-res" href="/resources/ECE6379-PSOM/"><span class="rs-chip">Open course</span><span class="rs-res-title">ECE 6379: Power System Operations and Modeling</span></a>
+				<a class="rs-res" href="/resources/TX-123BT/"><span class="rs-chip">Dataset</span><span class="rs-res-title">TX-123BT: synthetic Texas power system</span></a>
+				<a class="rs-res" href="/resources/SCUC-OPF-Model-Variations/"><span class="rs-chip">Guide</span><span class="rs-res-title">Grid operational models: SCUC and OPF formulations</span></a>
+				<a class="rs-res" href="/resources/LRC-SCUC_Python/"><span class="rs-chip">Python code</span><span class="rs-res-title">Model-based Inertia-constrained LRC-SCUC in Python</span></a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Pairs of papers, chosen by hand: a foundation paper and the paper that followed from it -->
+<section class="rs-evo" id="evolution">
+	<div class="container">
+		<p class="eyebrow eyebrow-red">How our research evolves</p>
+		<h2>From foundation to both directions</h2>
+		<p class="rs-evo-lead">Each direction grows out of foundation work. Some foundation papers were followed by an AI-enhanced method for the same problem. Others supplied the models now used to study data centers.</p>
+
+		<h3 class="rs-kicker">Foundation paper, then its AI-enhanced successor</h3>
+		{% include research-pair.html from="XLI-QX-SOPFwNR" to="ThuanP-GNN-NR-OPF" label="AI for Power Systems" %}
+		{% include research-pair.html from="MJ-Tuo_SCUC_LFS" to="MJ-Tuo-ALSNN-RCUC" label="AI for Power Systems" %}
+		{% include research-pair.html from="Cunzhi-Batry-Age-Data-Anal" to="Cunzhi-HDL_Batry-Degrdtn-Mdl" label="AI for Power Systems" %}
+
+		<h3 class="rs-kicker">Foundation paper, then the same toolkit applied to data centers</h3>
+		{% include research-pair.html from="JinLu-TEP-CI" to="Haoxiang-DC-GTEP-UC" label="Power Systems for AI" %}
+		{% include research-pair.html from="Linhan-EV-VioV-BESS" to="Linhan-DisGrd_DC-Hosting-Cap" label="Power Systems for AI" %}
+		{% include research-pair.html from="Hassan-MG-Sizing-IPOC" to="Hassan-AIDC-GridCapRedc" label="Power Systems for AI" %}
+
+		<p class="more-links"><a href="/papers/">All {{ site.categories.papers | size }} publications</a><a href="/resources/">Open data, code and courses</a></p>
+	</div>
+</section>

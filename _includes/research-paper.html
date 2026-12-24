@@ -1,0 +1,4 @@
+	<div class="rs-item">
+		<a class="rs-item-title" href="{{ paper.url }}">{{ paper.title }}</a>
+		<p class="rs-meta">{{ paper.ref }} <span class="keep-together">{% if paper.arxiv %}<a href="{{ paper.arxiv }}" target="_blank" rel="noopener">arXiv</a>{% endif %}{% if paper.arxiv and paper.doi %} · {% endif %}{% if paper.doi %}<a href="https://doi.org/{{ paper.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}</span></p>
+	</div>

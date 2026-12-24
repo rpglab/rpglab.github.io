@@ -1,0 +1,151 @@
+# Where each paper goes on the Research page (/research/).
+#
+# One line per paper:   name-in-the-paper's-address: [direction, domain]
+#   The name is the part of the address after /papers/, for example Cunzhi-SNNBD for /papers/Cunzhi-SNNBD/.
+#   direction: ai-for-power-systems, power-systems-for-ai or foundations
+#   domain:    bulk, distribution, microgrids, or across (applies at two or more scales)
+# A paper that belongs in two places names both, for example [ai-for-power-systems, microgrids, bulk].
+# It is then listed and counted in both.
+#
+# A new paper can be added here, or carry the same list in its own file instead, as a line
+#   research: [foundations, bulk]
+# in the top part of the paper file. A line in the paper file wins over this list.
+# A paper that is in neither place is not listed on the Research page.
+# Which papers a block shows first is said in research_first.yml, next to this file.
+
+
+# AI for Power Systems / Bulk Power Systems
+Linhan-GNN-Freq-Dynamics:                     [ai-for-power-systems, bulk]
+Samuel-Linhan-NetLoad-forecast:               [ai-for-power-systems, bulk]
+Fan-SCUC-BESS-GFM:                            [ai-for-power-systems, bulk]
+Linhan-Thuan-GNN-OPF-Acclrtn:                 [ai-for-power-systems, bulk]
+Fan_FCOPF-Gvnr:                               [ai-for-power-systems, bulk]
+MJ-Tuo-ALSNN-RCUC:                            [ai-for-power-systems, bulk]
+Fan_OPF_GFM:                                  [ai-for-power-systems, bulk]
+MJ-Tuo-CNN-RCUC:                              [ai-for-power-systems, bulk]
+Fan_DNNFCOPF:                                 [ai-for-power-systems, bulk]
+ThuanP-HGNN-C-V-ROPF_Node-Split:              [ai-for-power-systems, bulk]
+ThuanP-GNN-NR-OPF:                            [ai-for-power-systems, bulk]
+ArunR_ST-C-V_R-SCUC:                          [ai-for-power-systems, bulk]
+ThuanP-AHGNN-N-1_ROPF:                        [ai-for-power-systems, bulk]
+JonathanY_ML-LF:                              [ai-for-power-systems, bulk]
+ArunR_FL-ML-R-SCUC:                           [ai-for-power-systems, bulk]
+MJ-Tuo_SLNN-RCUC:                             [ai-for-power-systems, bulk]
+MJ-Tuo-GNN-ACPF:                              [ai-for-power-systems, bulk]
+MJ-Tuo_ML-Inertia-Est:                        [ai-for-power-systems, bulk]
+MJ-Tuo_DL_SCUC_LFS-NAPS:                      [ai-for-power-systems, bulk]
+Cunzhi-LBD-SCUC:                              [ai-for-power-systems, bulk]
+ThuanP-GNN-ROPF:                              [ai-for-power-systems, bulk]
+ArunRamesh-ML_Assisted_SCUC:                  [ai-for-power-systems, bulk]
+Vasu-MJTuo_Price-Prdctn-ILRCN:                [ai-for-power-systems, bulk]
+ThuanP-NN-PF:                                 [ai-for-power-systems, bulk]
+MJ-Tuo-PGS-LRCN:                              [ai-for-power-systems, bulk]
+XLI-DD-ACPF-Energies:                         [ai-for-power-systems, bulk]
+
+# AI for Power Systems / Distribution Systems
+Fan_TANFL_FaultLoc:                           [ai-for-power-systems, distribution]
+Linhan-JesusS_EV-Datasets:                    [ai-for-power-systems, distribution]
+JesusS_CNP-CableDegrdtn:                      [ai-for-power-systems, distribution]
+Elias_DisGrid-Load-Prediction:                [ai-for-power-systems, distribution]
+
+# AI for Power Systems / Microgrids & On-Site Power
+Cunzhi-ReLU-Lin-NNOPT:                        [ai-for-power-systems, microgrids]
+AnnT-REMO:                                    [ai-for-power-systems, microgrids]
+Cunzhi-HDL_Batry-Degrdtn-Mdl:                 [ai-for-power-systems, microgrids]
+JesusS-Elias_MG-Netload-Pred:                 [ai-for-power-systems, microgrids]
+CunzhiZhao-NNBD-MDS:                          [ai-for-power-systems, microgrids]
+Cunzhi-SNNBD:                                 [ai-for-power-systems, microgrids, bulk]
+
+# AI for Power Systems / Across systems
+Linhan_OWP-Predctn:                           [ai-for-power-systems, across]
+
+# Power Systems for AI / Bulk Power Systems
+Haoxiang-AC-DC-HC:                            [power-systems-for-ai, bulk]
+Fan-EMT-DC-HC:                                [power-systems-for-ai, bulk]
+Haoxiang-DC-GTEP-UC:                          [power-systems-for-ai, bulk]
+Haoxiang-SecFid-DC-HC:                        [power-systems-for-ai, bulk]
+Haoxiang-DC-Sflex-SCUC:                       [power-systems-for-ai, bulk]
+Haoxiang-DC-Sflex-OPF:                        [power-systems-for-ai, bulk]
+
+# Power Systems for AI / Distribution Systems
+Linhan-SA-EdgeDC-HC:                          [power-systems-for-ai, distribution]
+Linhan-DisGrd_DC-Hosting-Cap:                 [power-systems-for-ai, distribution]
+
+# Power Systems for AI / Microgrids & On-Site Power
+Hassan-AIDC-GridCapRedc:                      [power-systems-for-ai, microgrids]
+
+# Power System Foundations / Bulk Power Systems
+Haoxiang-WSB-Prices:                          [foundations, bulk]
+Qiushi-VTL-Planning:                          [foundations, bulk]
+Qiushi-VT-SSCUC:                              [foundations, bulk]
+Jin-Black-Start-ESS:                          [foundations, bulk]
+JinLu-TX-123BT:                               [foundations, bulk]
+Qiushi_VT_SCUC:                               [foundations, bulk]
+JinLu-TEP-CI:                                 [foundations, bulk]
+JinLu-TEP-H:                                  [foundations, bulk]
+MJ-Tuo_SCUC_LFS:                              [foundations, bulk]
+JinLu-BnftAnlys-SeasonalH2:                   [foundations, bulk]
+Jesus-JinLu-OWP-Transm:                       [foundations, bulk]
+JinLu-BnftAnlys-H2Grid-SCUC:                  [foundations, bulk]
+ArunRamesh-AccDecompSCUC_CNR:                 [foundations, bulk]
+MJ-Tuo-NAPS-OAVI_FS:                          [foundations, bulk]
+JinLu-NAPS-OSNR_TC_TP:                        [foundations, bulk]
+ArunRamesh-PESGM-NR_SSCUC_RES_ESS:            [foundations, bulk]
+MJ-Tuo-NAPS-DEPSID_SM:                        [foundations, bulk]
+ArunRamesh-NAPS-Flexibility_CDR_SCUC:         [foundations, bulk]
+MJ-Tuo-SGC-CV_DRS:                            [foundations, bulk]
+XLI-QX-SOPFwNR:                               [foundations, bulk]
+LODF-CTS_IET-GTD:                             [foundations, bulk]
+ArunRamesh-PESGM-Reducing_RES_Curt_SSCUC_CNR: [foundations, bulk]
+XLI-CyberSecurity:                            [foundations, bulk]
+XLI-QX-TEPwSNO:                               [foundations, bulk]
+XingpengLi-KWH-TPWRS-Part-I:                  [foundations, bulk]
+XingpengLi-KWH-TPWRS-Part-II:                 [foundations, bulk]
+ArunRamesh-NAPS-SCUC_CTS:                     [foundations, bulk]
+XLI-RTCAwCTS:                                 [foundations, bulk]
+Joshua-CTS-ISONE:                             [foundations, bulk]
+XLI-NAPS-DD-CTS:                              [foundations, bulk]
+XLi-ASU-PSCC:                                 [foundations, bulk]
+Pranav-PJM_Switching_Soln:                    [foundations, bulk]
+RTCAwTS-ASU-Letter:                           [foundations, bulk]
+XLi-ASU-Cigre:                                [foundations, bulk]
+JQY-XLI-ZJU-multi-T-FL:                       [foundations, bulk]
+JQY-XLI-ZJU-FL:                               [foundations, bulk]
+
+# Power System Foundations / Distribution Systems
+Linhan-EV-VioV-BESS:                          [foundations, distribution]
+Rida-EV-DER-DistRecgrtn:                      [foundations, distribution]
+Linhan-Elias-EV-Vios-Soln:                    [foundations, distribution]
+Rida-LossRed-CVR_NTR:                         [foundations, distribution]
+Elias_EV-DisGrid:                             [foundations, distribution]
+Rida-DNTR-DistNet:                            [foundations, distribution]
+
+# Power System Foundations / Microgrids & On-Site Power
+Hassan-FLAME:                                 [foundations, microgrids]
+AnnT-WatterNEX:                               [foundations, microgrids]
+JesusS_ADMM-rho-evaluate:                     [foundations, microgrids]
+Hassan-MG-Sizing-CCCV:                        [foundations, microgrids]
+Hassan-MG-Sizing-IPOC:                        [foundations, microgrids]
+Hassan-MG-DBIO_Iter-DynEff-SLB:               [foundations, microgrids]
+JesusS-Decnt-MicroW-E:                        [foundations, microgrids]
+AnnT-SizingOMG:                               [foundations, microgrids]
+Jesus-OB-ADMM-MGs:                            [foundations, microgrids]
+Ali-Siddique-MG-cVAR:                         [foundations, microgrids]
+Cunzhi-Silva-ROP:                             [foundations, microgrids]
+Cunzhi-OffshoreMG-Sizing:                     [foundations, microgrids]
+JesusSilvaR-CN-MWEN-PEA:                      [foundations, microgrids]
+Praveen-CunzhiZhao-ISGT-TCL-DR-MG:            [foundations, microgrids]
+JesusSilvaRodriguez-XLi-WECoOp_CSM:           [foundations, microgrids]
+CunzhiZhao-PESGM-Flexible_Trading_Power:      [foundations, microgrids]
+CunzhiZhao-NAPS2020-Internal_Fluctuation:     [foundations, microgrids]
+XLi-GGC-ZJU-PESGM:                            [foundations, microgrids]
+QingjunShi-MG-Sizing:                         [foundations, microgrids]
+
+# Power System Foundations / Across systems
+Hassan-SLB-Assembly:                          [foundations, across]
+AnnT-WakeNET:                                 [foundations, across]
+JesusS-Energy-Flex:                           [foundations, across]
+JesusS-Lunar-SolarPowerEstimation:            [foundations, across]
+Cunzhi-Batry-Age-Data-Anal:                   [foundations, across]
+XLI-MPPT-Wind:                                [foundations, across]
+XLI-ZJU-MPPT-PV:                              [foundations, across]

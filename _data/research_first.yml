@@ -1,0 +1,27 @@
+# The papers shown first in each block of the Research page (/research/), chosen by hand.
+# The other papers of the block follow behind "N more papers", newest first.
+#
+# How they were chosen (December 2026): a published IEEE Transactions paper first, then another
+# journal paper; among those, different students where possible. A conference paper or a
+# preprint only where the block has no journal paper left, or the topic is new.
+#
+# Each name is the part of the paper's address after /papers/. The names of a block are used in this
+# order, as many as "show" says; the rest of them wait in case the number is raised again.
+# A block with fewer names than "show" is filled up with its newest papers.
+
+# How many papers each block shows before "N more papers"
+show: 2
+
+ai-for-power-systems:
+  bulk:         [MJ-Tuo-ALSNN-RCUC, ArunR_FL-ML-R-SCUC, Cunzhi-SNNBD]
+  distribution: [Linhan-JesusS_EV-Datasets, Elias_DisGrid-Load-Prediction, Fan_TANFL_FaultLoc]
+  microgrids:   [CunzhiZhao-NNBD-MDS, AnnT-REMO, Cunzhi-HDL_Batry-Degrdtn-Mdl]
+
+power-systems-for-ai:
+  bulk:         [Haoxiang-DC-Sflex-OPF, Fan-EMT-DC-HC, Haoxiang-DC-Sflex-SCUC]
+
+foundations:
+  bulk:         [MJ-Tuo_SCUC_LFS, ArunRamesh-AccDecompSCUC_CNR, JinLu-TX-123BT]
+  distribution: [Linhan-EV-VioV-BESS, Linhan-Elias-EV-Vios-Soln, Rida-EV-DER-DistRecgrtn]
+  microgrids:   [Hassan-MG-Sizing-IPOC, JesusS-Decnt-MicroW-E, Cunzhi-Silva-ROP]
+  across:       [AnnT-WakeNET, Cunzhi-Batry-Age-Data-Anal, Hassan-SLB-Assembly]

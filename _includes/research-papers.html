@@ -1,0 +1,19 @@
+{% comment %}
+The papers of one block of the Research page.
+Called as: {% include research-papers.html direction="foundations" domain="bulk" %}
+
+A paper belongs to the block when its line in _data/research.yml (or a "research:" line in its own file)
+names both the direction and the domain.
+Shown first: the papers named for this block in _data/research_first.yml, in that order, as many as its
+"show" number says (three if it says nothing). If fewer of them are in the block, the newest other papers
+fill up. The rest follow behind "N more papers", newest first.
+{% endcomment %}{% assign rs_first = site.data.research_first[include.direction][include.domain] %}{% assign rs_show = site.data.research_first.show | default: 3 %}{% assign rs_n = 0 %}{% for paper in site.categories.papers %}{% assign rs_key = paper.url | remove: '/papers/' | remove: '/' %}{% assign rs_tags = paper.research %}{% unless rs_tags %}{% assign rs_tags = site.data.research[rs_key] %}{% endunless %}{% if rs_tags contains include.direction and rs_tags contains include.domain %}{% assign rs_n = rs_n | plus: 1 %}{% endif %}{% endfor %}{% assign rs_a = 0 %}{% assign rs_shown = '|' %}
+<div class="rs-list">
+{% for rs_name in rs_first %}{% if rs_a < rs_show %}{% for paper in site.categories.papers %}{% assign rs_key = paper.url | remove: '/papers/' | remove: '/' %}{% if rs_key == rs_name %}{% assign rs_tags = paper.research %}{% unless rs_tags %}{% assign rs_tags = site.data.research[rs_key] %}{% endunless %}{% if rs_tags contains include.direction and rs_tags contains include.domain %}{% assign rs_a = rs_a | plus: 1 %}{% assign rs_shown = rs_shown | append: rs_key | append: '|' %}
+{% include research-paper.html %}{% endif %}{% endif %}{% endfor %}{% endif %}{% endfor %}{% assign rs_fill = rs_show | minus: rs_a %}{% assign rs_open_at = rs_fill | plus: 1 %}{% assign rs_more = rs_n | minus: rs_a | minus: rs_fill %}{% assign rs_i = 0 %}
+{% for paper in site.categories.papers %}{% assign rs_key = paper.url | remove: '/papers/' | remove: '/' %}{% assign rs_tags = paper.research %}{% unless rs_tags %}{% assign rs_tags = site.data.research[rs_key] %}{% endunless %}{% if rs_tags contains include.direction and rs_tags contains include.domain %}{% capture rs_mark %}|{{ rs_key }}|{% endcapture %}{% unless rs_shown contains rs_mark %}{% assign rs_i = rs_i | plus: 1 %}{% if rs_i == rs_open_at %}
+	<details class="rs-more">
+		<summary>{{ rs_more }} more {% if rs_more == 1 %}paper{% else %}papers{% endif %}</summary>{% endif %}
+{% include research-paper.html %}{% endunless %}{% endif %}{% endfor %}{% if rs_more > 0 %}
+	</details>{% endif %}
+</div>

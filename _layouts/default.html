@@ -85,6 +85,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 				Menu
 			</button>
 			<nav class="site-nav" id="site-nav" aria-label="Main">
+				<a href="/research/"{% if nav_section == 'research' %} aria-current="page"{% endif %}>Research</a>
 				<a href="/people/"{% if nav_section == 'people' %} aria-current="page"{% endif %}>People</a>
 				<a href="/papers/"{% if nav_section == 'papers' %} aria-current="page"{% endif %}>Publications</a>
 				<a href="/resources/"{% if nav_section == 'resources' %} aria-current="page"{% endif %}>Resources</a>
