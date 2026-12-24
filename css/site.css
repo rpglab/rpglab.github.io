@@ -662,3 +662,23 @@ main.page-wide + .site-ftr { margin-top: 0; }
   .jn-main { padding: 26px 0 44px; }
   .jn-body h2 { font-size: 23px; }
 }
+
+/* ==========================================================================
+   About, Facilities and Contact (/misc/...)
+   The layout _layouts/misc.html: the header band and text style of the Join pages,
+   and on wide screens a list of the page's sections on the right.
+   ========================================================================== */
+
+.ms-grid { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.ms-grid .jn-body h2 { scroll-margin-top: 16px; }
+.ms-toc { position: sticky; top: 24px; padding-left: 20px; border-left: 2px solid var(--line-2); }
+.ms-toc-head { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.ms-toc ul { margin: 0; padding: 0; list-style: none; }
+.ms-toc li { margin: 0 0 8px; font-size: 15.5px; line-height: 1.4; }
+.ms-toc a { color: var(--ink); }
+.ms-toc a:hover { color: var(--red); }
+
+@media (max-width: 991.98px) {
+  .ms-grid { grid-template-columns: minmax(0, 1fr); }
+  .ms-toc { display: none; }
+}

@@ -1,24 +1,35 @@
 ---
 layout: default
 ---
-
-<div class="row">
-	<div class="col-lg-12">
-		<div class="bigtitle">
-			{{ page.title }}
-		</div>
+{% comment %}
+The pages About, Facilities and Contact.
+A page uses it with two lines in its top part:  layout: misc  and  full_width: true
+The text of the page is not touched: it is printed in the left column as it stands in the file.
+The list "On this page" on the right is made from the page's own "##" headings; a page with fewer than
+three of them has no list, and it shows on wide screens only.
+{% endcomment %}{% assign ms_parts = content | split: '<h2 id="' %}{% assign ms_n = ms_parts | size | minus: 1 %}
+<section class="pb-hero">
+	<div class="container">
+		<p class="eyebrow eyebrow-red">RPG Lab</p>
+		<h1>{{ page.title }}</h1>
+		<nav class="jn-tabs" aria-label="About the lab">
+			<a class="button button-line" href="/misc/About/"{% if page.url == '/misc/About/' %} aria-current="page"{% endif %}>About</a>
+			<a class="button button-line" href="/misc/Facilities/"{% if page.url == '/misc/Facilities/' %} aria-current="page"{% endif %}>Facilities</a>
+			<a class="button button-line" href="/misc/Contact/"{% if page.url == '/misc/Contact/' %} aria-current="page"{% endif %}>Contact</a>
+		</nav>
 	</div>
-</div>
+</section>
 
-<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-lg-2">
-	</div>
-	<div class="col-lg-8">
-		<div class="post" style="font-size:16px;">
+<section class="jn-main">
+	<div class="container ms-grid">
+		<div class="post jn-body">
 			{{ content }}
 		</div>
-	</div>
-	<div class="col-lg-2"></div>
-</div>
+{% if ms_n > 2 %}		<nav class="ms-toc" aria-label="On this page">
+			<p class="ms-toc-head">On this page</p>
+			<ul>
+{% for part in ms_parts offset: 1 %}{% assign ms_id = part | split: '"' | first %}{% assign ms_text = part | split: '</h2>' | first | split: '>' | last %}				<li><a href="#{{ ms_id }}">{{ ms_text }}</a></li>
+{% endfor %}			</ul>
+		</nav>
+{% endif %}	</div>
+</section>

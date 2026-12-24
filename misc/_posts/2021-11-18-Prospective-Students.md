@@ -41,8 +41,8 @@ The University of Houston is classified as “R1 (Tier 1) - research universitie
 
 ## Houston
 <div class="smallhead" style="font-size:18px;">
-Some useful infomation about Houston:
+Some useful information about Houston:
 </div>
 * ["Houston" Wikipedia Page](https://en.wikipedia.org/wiki/Houston)
-* ["About Houston" Houston Goverment web](https://www.houstontx.gov/abouthouston/)
+* ["About Houston" Houston Government web](https://www.houstontx.gov/abouthouston/)
 * ["Houston Overview and Data" CityTownInfo](https://www.citytowninfo.com/places/texas/houston)

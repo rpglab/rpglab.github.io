@@ -1,5 +1,6 @@
 ---
 layout: misc
+full_width: true
 title: Facilities
 ---
 
@@ -27,12 +28,13 @@ In addition, we also have licenses for many commercial power system software and
 * *<u>PSCAD</u>*: PSCAD Educational License – Five User Network License
 * *<u>Intel Fortran</u>*: Two floating licenses; each license has 2 seats and each seat supports one server.
 * *<u>Microsoft Visio</u>*: Five license for MicroSoft Open Licensing Academic Microsoft Visio 2019 Professional Academic License
+
 In addition to these computers and software tools, this project will have adequate access to other facilities, equipment and resources at the University of Houston (UH) as described below.
 
 <div class="spacer"></div>
 
 ## Power Electronics, Microgrids & Subsea Electrical Systems Center (PEMSEC)
-The <a class="off" href="https://pemses.ece.uh.edu/facilities/" target="_blank">PEMSEC</a> at UH houses state-of-the-art equipment for both hardware experimentation and real-time simulation. PEMSEC has a number of advanced equipment including Grid Simulator, dSPACE, FPGA Board, and Typhoon HIL Microgid Testbed.
+The <a class="off" href="https://pemses.ece.uh.edu/facilities/" target="_blank">PEMSEC</a> at UH houses state-of-the-art equipment for both hardware experimentation and real-time simulation. PEMSEC has a number of advanced equipment including Grid Simulator, dSPACE, FPGA Board, and Typhoon HIL Microgrid Testbed.
 
 <div class="spacer"></div>
 
