@@ -1,98 +1,121 @@
 ---
 layout: default
 title: RPG Lab / Publications
+description: "Publications of the Renewable Power Grid Lab: journal papers, conference papers and preprints, with filters by year, type, research direction and kind of power system."
+full_width: true
 categories:
  - papers
 ---
+{% comment %}
+Publications page. Every paper file in papers/_posts/ becomes one row here; nothing on this page needs
+editing when a paper is added.
 
-<div class="row">
-	<div class="col-lg-12">
-		<div class="note">
-			<br>
-			<a style="color:blue;">This page only lists the papers of which <i>the first author was/is an "ACTIVE CURRENT" member in the RPG Lab</i> (since 2018).</a>
-			<br>
-			<br>
-		</div>
+Each row carries what the filters need:
+  the year        from the paper's "year"; 2019 and older share one group
+  the type        journal, conference or preprint, worked out from the paper's "journal" line:
+                  "arXiv" is a preprint; a name with Conference, Meeting, Symposium, Workshop, Exposition,
+                  Congress, ISGT, SmartGridComm or "Applications and Technologies" is a conference;
+                  anything else is a journal. A paper file can say it directly with a line "type: conference".
+  the research    direction and kind of power system, from _data/research.yml (see the Research page)
+  code or data    whether the paper file has a "codes", "data" or "codesdata" line
+  the search text title, authors, venue, year and the paper's index terms
+The line under a title shows the paper's full "authors" line, then the venue and year as its "ref" line prints them.
+
+The filters and the search box are switched on by /js/papers-filter.js. Without it the page shows the full list.
+{% endcomment %}
+{% assign n_all = site.categories.papers | size %}
+
+<section class="pb-hero">
+	<div class="container">
+		<p class="eyebrow eyebrow-red">Publications</p>
+		<h1>Papers of the lab</h1>
+		<p class="pb-lead">{{ n_all }} journal papers, conference papers and preprints, newest first. Each title opens the paper's page with its abstract, links and citation.</p>
+		<p class="pb-note">This page only lists the papers of which the first author was/is an "ACTIVE CURRENT" member in the RPG Lab (since 2018).</p>
 	</div>
-</div>
+</section>
 
+<section class="pb-main">
+	<div class="container">
 
-<div class="bigspacer"></div>
+		<!-- The filters. Hidden until /js/papers-filter.js switches them on. -->
+		<form class="pb-filters" id="pb-filters" role="search" aria-label="Filter the publications" hidden>
+			<div class="pb-f-top">
+				<div class="pb-field pb-field-q">
+					<label for="pb-q">Find a paper</label>
+					<input type="search" id="pb-q" placeholder="Title, author, venue or keyword" autocomplete="off" spellcheck="false">
+				</div>
+				<div class="pb-field">
+					<label for="pb-member">Lab member</label>
+					<select id="pb-member">
+						<option value="">Anyone</option>
+						{% for member in site.categories.people %}<option value="{{ member.title | strip | escape }}">{{ member.title | strip }}</option>
+						{% endfor %}
+					</select>
+				</div>
+				<div class="pb-field">
+					<label for="pb-year">Year</label>
+					<select id="pb-year">
+						<option value="">All years</option>
+						{% assign prev_group = '' %}{% for paper in site.categories.papers %}{% assign y = paper.year | plus: 0 %}{% if y > 2019 %}{% assign group = y %}{% else %}{% assign group = 'earlier' %}{% endif %}{% if group != prev_group %}<option value="{{ group }}">{% if group == 'earlier' %}2019 and earlier{% else %}{{ group }}{% endif %}</option>
+						{% assign prev_group = group %}{% endif %}{% endfor %}
+					</select>
+				</div>
+				<label class="pb-check"><input type="checkbox" id="pb-open"> <span>With code or data</span></label>
+			</div>
+			<details class="pb-more" id="pb-more">
+				<summary>Research, system and type</summary>
+				<div class="pb-f-row" role="group" aria-label="Research direction">
+					<span class="pb-lab">Research</span>
+					<button type="button" class="pb-pill" data-key="research" data-value="" aria-pressed="true">All</button>
+					<button type="button" class="pb-pill" data-key="research" data-value="ai-for-power-systems" aria-pressed="false">AI for Power Systems</button>
+					<button type="button" class="pb-pill" data-key="research" data-value="power-systems-for-ai" aria-pressed="false">Power Systems for AI</button>
+					<button type="button" class="pb-pill" data-key="research" data-value="foundations" aria-pressed="false">Power System Foundations</button>
+				</div>
+				<div class="pb-f-row" role="group" aria-label="Kind of power system">
+					<span class="pb-lab">System</span>
+					<button type="button" class="pb-pill" data-key="system" data-value="" aria-pressed="true">All</button>
+					<button type="button" class="pb-pill" data-key="system" data-value="bulk" aria-pressed="false">Bulk Power Systems</button>
+					<button type="button" class="pb-pill" data-key="system" data-value="distribution" aria-pressed="false">Distribution Systems</button>
+					<button type="button" class="pb-pill" data-key="system" data-value="microgrids" aria-pressed="false">Microgrids &amp; On-Site Power</button>
+					<button type="button" class="pb-pill" data-key="system" data-value="across" aria-pressed="false">Across systems</button>
+				</div>
+				<div class="pb-f-row" role="group" aria-label="Type of paper">
+					<span class="pb-lab">Type</span>
+					<button type="button" class="pb-pill" data-key="type" data-value="" aria-pressed="true">All</button>
+					<button type="button" class="pb-pill" data-key="type" data-value="journal" aria-pressed="false">Journal</button>
+					<button type="button" class="pb-pill" data-key="type" data-value="conference" aria-pressed="false">Conference</button>
+					<button type="button" class="pb-pill" data-key="type" data-value="preprint" aria-pressed="false">Preprint</button>
+				</div>
+			</details>
+		</form>
 
-{% for paper in site.categories.papers %}
-{% capture prev_year %}{{ this_year }}{% endcapture %}
-{% capture this_year %}{{ paper.year }}{% endcapture %}
+		<div class="pb-status">
+			<p class="pb-count" id="pb-count" aria-live="polite">{{ n_all }} papers</p>
+			<button type="button" class="pb-clear" id="pb-clear" hidden>Clear all filters</button>
+		</div>
+		<p class="pb-none" id="pb-none" hidden>No paper matches these filters. Clear a filter to see more.</p>
 
-
-{% if forloop.first %}
-    {% assign counter = 0 %}
-  <div class="row">
-    <div class="col-md-12">
-      <h1>{{ this_year }}</h1>
-<hr style="height:2px;border:none;color:#808088;background-color:#808088;" />    </div>
-  </div>
-  <div class="row">
-  {% elsif this_year != prev_year and this_year > "2017" %}
-    {% assign counter = 0 %}
-  </div>
-  <div class="row">
-    <div class="col-md-12">
-      {% if this_year != "2019" %}
-      <h1>{{ this_year }}</h1>
-      {% else %}
-      <h1>2019 and earlier</h1>
-      {% endif %}
-      <hr style="height:2px;border:none;color:#808088;background-color:#808088;" />
-
-    </div>
-  </div>
-  <div class="row">
-  {% else %}
-    {% assign counter = counter | plus: 1 %}
-    {% assign mod = counter | modulo: 3 %}
-    {% if mod == 0 %}
-
-  </div>
-  <div class="row">
-
-    {% endif %}
-  {% endif %}
-  <div class="col-lg-4 paperbox">
-    <div class="media">
-      <div class="media-body">
-        <div class="smallhead mb-1"><a href="{{ paper.url }}" class="off">{{ paper.title }}</a></div>
-        <p class="note">{{ paper.ref }}</p>
-      </div>
-      <a href="{{ paper.url }}">
-        <img class="ml-3" width=100 class="media-object" src="{{ paper.image }}">
-      </a>
-    </div>
-    <div class="bigspacer"></div>
-    <div class="spacer"></div>
-      </div>
-{% endfor %}
-  </div>
-<!--
-<div class="infinite-spinner"></div>
--->
-
-<div class="bigspacer"></div>
-
-<br>
-
-<div class="row">
-	<div class="col-lg-12">
-		<div id="scroll" class="centered-pills">
-			<ul class="nav nav-pills note">
-				<li role="presentation">
-					<a class="off" href="/papers/">
-						<i class="fa fa-chevron-up fa-fw"></i> Back to top
-					</a>
+		<!-- The list: one heading for each year, one row for each paper -->
+		<div class="pb-results" id="pb-results">
+{% assign prev_group = '' %}{% for paper in site.categories.papers %}{% assign y = paper.year | plus: 0 %}{% if y > 2019 %}{% assign group = y %}{% else %}{% assign group = 'earlier' %}{% endif %}
+{% comment %} type {% endcomment %}{% assign venue_l = paper.journal | downcase %}{% assign ptype = 'journal' %}{% if venue_l contains 'arxiv' %}{% assign ptype = 'preprint' %}{% elsif venue_l contains 'conference' or venue_l contains 'meeting' or venue_l contains 'symposium' or venue_l contains 'workshop' or venue_l contains 'exposition' or venue_l contains 'congress' or venue_l contains 'isgt' or venue_l contains 'smartgridcomm' or venue_l contains 'applications and technologies' %}{% assign ptype = 'conference' %}{% endif %}{% if paper.type %}{% assign ptype = paper.type | downcase | strip %}{% endif %}
+{% comment %} research {% endcomment %}{% assign key = paper.url | remove: '/papers/' | remove: '/' %}{% assign tags = paper.research %}{% unless tags %}{% assign tags = site.data.research[key] %}{% endunless %}{% assign area = '' %}{% if tags contains 'ai-for-power-systems' %}{% assign area = area | append: ' · AI for Power Systems' %}{% endif %}{% if tags contains 'power-systems-for-ai' %}{% assign area = area | append: ' · Power Systems for AI' %}{% endif %}{% if tags contains 'foundations' %}{% assign area = area | append: ' · Power System Foundations' %}{% endif %}{% if tags contains 'bulk' %}{% assign area = area | append: ' · Bulk' %}{% endif %}{% if tags contains 'distribution' %}{% assign area = area | append: ' · Distribution' %}{% endif %}{% if tags contains 'microgrids' %}{% assign area = area | append: ' · Microgrids' %}{% endif %}{% if tags contains 'across' %}{% assign area = area | append: ' · Across systems' %}{% endif %}{% assign area = area | remove_first: ' · ' %}
+{% comment %} code or data {% endcomment %}{% assign has_open = 0 %}{% if paper.codes or paper.data or paper.codesdata %}{% assign has_open = 1 %}{% endif %}
+{% comment %} venue and year as the paper's "ref" line prints them: the part after "et al, " (or after the first name); index terms for the search {% endcomment %}{% assign ref = paper.ref | strip %}{% if ref contains 'et al, ' %}{% assign where = ref | split: 'et al, ' | last %}{% else %}{% assign ref_first = ref | split: ', ' | first | append: ', ' %}{% assign where = ref | remove_first: ref_first %}{% endif %}{% assign where = where | strip %}{% assign terms = '' %}{% assign parts = paper.content | split: 'Index Terms' %}{% if parts.size > 1 %}{% assign terms = parts[1] | split: 'Cite this paper' | first | strip_html | strip_newlines | strip %}{% endif %}
+{% if group != prev_group %}{% unless forloop.first %}			</ul>
+{% endunless %}			<div class="pb-year" data-year="{{ group }}">
+				<h2 id="y{{ group }}">{% if group == 'earlier' %}2019 and earlier{% else %}{{ group }}{% endif %}</h2>
+				<a class="pb-up" href="#content">Back to the top</a>
+			</div>
+			<ul class="pb-list" data-year="{{ group }}">
+{% assign prev_group = group %}{% endif %}				<li class="pb-row" data-year="{{ group }}" data-type="{{ ptype }}" data-research="{{ tags | join: ' ' }}" data-open="{{ has_open }}" data-authors="{{ paper.authors | strip | escape }}" data-s="{{ paper.title | escape }} {{ paper.authors | escape }} {{ paper.journal | escape }} {{ where | escape }} {{ paper.year }} {{ terms | escape }}">
+					<a class="pb-title" href="{{ paper.url }}">{{ paper.title }}</a>
+					<p class="pb-meta">{{ paper.authors | strip }} <span class="pb-venue">{{ where }}</span></p>
+					<p class="pb-tags"><span class="pb-chip pb-chip-{{ ptype }}">{% if ptype == 'preprint' %}Preprint{% elsif ptype == 'conference' %}Conference{% else %}Journal{% endif %}</span>{% if area != '' %}<span class="pb-area">{{ area }}</span>{% endif %}<span class="pb-links">{% if paper.arxiv %}<a href="{{ paper.arxiv }}" target="_blank" rel="noopener">arXiv</a>{% endif %}{% if paper.doi %}<a href="https://doi.org/{{ paper.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}{% if paper.codes %}<a href="{{ paper.codes }}"{% if paper.codes contains '://' %} target="_blank" rel="noopener"{% endif %}>Code</a>{% endif %}{% if paper.codesdata %}<a href="{{ paper.codesdata }}"{% if paper.codesdata contains '://' %} target="_blank" rel="noopener"{% endif %}>Code and data</a>{% endif %}{% if paper.data %}<a href="{{ paper.data }}"{% if paper.data contains '://' %} target="_blank" rel="noopener"{% endif %}>Data</a>{% endif %}</span></p>
 				</li>
-			</ul>
+{% endfor %}			</ul>
 		</div>
 	</div>
-</div>
+</section>
 
-<!-- Infinite scroll -->
-<script async src="/js/infinite-scroll.js"></script>
+<script src="/js/papers-filter.js" defer></script>
