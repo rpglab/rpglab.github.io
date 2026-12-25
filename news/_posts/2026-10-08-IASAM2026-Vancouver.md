@@ -4,6 +4,8 @@ title: Attended the 2026 IEEE IAS Annual Meeting in Vancouver
 time: 2026-10-08
 link: 
 description: "Attended the IEEE IAS Annual Meeting in Vancouver, chaired 4 technical paper sessions, and presented 3 of our papers."
+travel:
+ - "IEEE IAS Annual Meeting 2026 | Vancouver, BC, Canada | Oct 2026 | Xingpeng Li"
 ---
 
 * I attended the 2026 IEEE IAS Annual Meeting at the Vancouver Convention Centre, Vancouver, Canada, October 4–8, 2026.

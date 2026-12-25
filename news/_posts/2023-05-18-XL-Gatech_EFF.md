@@ -4,6 +4,8 @@ title: Selected as a Georgia Tech Energy Faculty Fellow
 time: 2023-05-18
 link: 
 description: "Congratulations to Dr. Xingpeng Li for being selected as a Georgia Tech Energy Faculty Fellow. Li will visit Georgia Tech in Atlanta for the summer."
+travel:
+ - "Georgia Tech Energy Faculty Fellow visit | Atlanta, GA, USA | Summer 2023 | Xingpeng Li"
 ---
 
 * Congratulations to <a href="/people/Xingpeng-Li" class="off">Dr. Xingpeng Li</a> for being selected as one of the Georgia Tech Energy Faculty Fellows (decisions were out in March 2023).

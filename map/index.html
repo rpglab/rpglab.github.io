@@ -1,26 +1,102 @@
 ---
 layout: default
 title: RPG Lab / Map
+description: "Where the Renewable Power Grid Lab has been: conferences, workshops and visits of lab members on a map, by year, place and lab member. Also where the visitors of this website come from."
+full_width: true
 visitor_map: true
-description: "Where the visitors of the RPG Lab website come from."
+categories:
+ - map
 ---
+{% comment %}
+Map page. Nothing on this page needs editing when a trip is added: the map and the list are made from the news posts
+and from _data/trips.yml.
 
-<div class="row">
-	<div class="col-lg-12">
-		<div class="bigtitle">Map</div>
+A trip is one line in the news post that reports it, under "travel:" in the lines at the top of the post:
+  travel:
+   - "IEEE PES General Meeting 2025 | Austin, TX, USA | Jul 2025 | Jesus Silva-Rodriguez; Fan Jiang; Xingpeng Li"
+The four parts are the event, the place, when (ending with the year), and the lab members who went, as the
+"title:" of their files in people/_posts/, with "; " between them. A post about two trips has two such lines.
+
+A trip without a news post is one line in _data/trips.yml: the day it began, then the same four parts.
+The page lists it without a link. All trips are put in order of date, the newest first.
+
+The place gets its dot from _data/places.yml (latitude and longitude). A place that is not listed there still
+shows in the list of trips, without a dot. The place marked "home: true" there is where the lab is: its events
+are listed as local and are not counted as trips, and the map shows it with its own mark.
+
+The lists of years, places and members, the counts and the dots are made by /js/travel-map.js.
+Without it the page shows the full list of trips and no map.
+{% endcomment %}
+{% assign n_trips = 0 %}{% capture items %}{% for post in site.categories.news %}{% for line in post.travel %}{{ post.date | date: '%Y-%m-%d' }}|{{ post.url }}|{{ line }}@@{% endfor %}{% endfor %}{% for line in site.data.trips %}{% assign parts = line | split: '|' %}{{ parts[0] | strip }}||{{ parts[1] }}|{{ parts[2] }}|{{ parts[3] }}|{{ parts[4] }}@@{% endfor %}{% endcapture %}{% assign items = items | split: '@@' | sort | reverse %}{% assign first_year = items | last | slice: 0, 4 %}{% capture rows %}{% for item in items %}{% assign parts = item | split: '|' %}{% assign t_url = parts[1] | strip %}{% assign t_event = parts[2] | strip %}{% assign t_place = parts[3] | strip %}{% assign t_when = parts[4] | strip %}{% assign t_who = parts[5] | strip %}{% assign t_year = t_when | slice: -4, 4 %}{% assign pl = site.data.places[t_place] %}{% unless pl.home %}{% assign n_trips = n_trips | plus: 1 %}{% endunless %}
+			<li class="tv-row" data-year="{{ t_year | escape }}" data-place="{{ t_place | escape }}" data-who="{{ t_who | escape }}"{% if pl %} data-lat="{{ pl.lat }}" data-lon="{{ pl.lon }}"{% endif %}{% if pl.home %} data-home="1"{% endif %}>
+				<div class="tv-when">{{ t_when | escape }}</div>
+				<div class="tv-what">
+					{% if t_url == '' %}<span class="tv-event">{{ t_event | escape }}</span>{% else %}<a class="tv-event" href="{{ t_url | escape }}">{{ t_event | escape }}</a>{% endif %}
+					<span class="tv-place">{{ t_place | escape }}{% if pl.home %} <span class="tv-local">local event</span>{% endif %}</span>
+					<span class="tv-who">{{ t_who | replace: '; ', ', ' | replace: ';', ', ' | escape }}</span>
+				</div>
+			</li>{% endfor %}{% endcapture %}
+{% assign home_name = '' %}{% for p in site.data.places %}{% if p[1].home %}{% assign home_name = p[0] %}{% assign home_lat = p[1].lat %}{% assign home_lon = p[1].lon %}{% endif %}{% endfor %}
+
+<section class="pb-hero">
+	<div class="container">
+		<p class="eyebrow eyebrow-red">Map</p>
+		<h1>Where we have been</h1>
+		<p class="pb-lead">Conferences, workshops and visits of RPG Lab members since {{ first_year }}: {{ n_trips }} trips away from Houston. Choose a year, a place or a lab member, or press a dot on the map.</p>
 	</div>
-</div>
+</section>
 
-<div class="bigspacer"></div>
+<section class="pb-main">
+	<div class="container">
 
-<div class="row">
-	<div class="col-lg-8">
-		<div class="post">
-			<h2>Website visitors</h2>
-			<p>Each dot is a place from which this website has been opened. The map is drawn by MapMyVisitors and counts visits to every page of the site.</p>
-			<div class="visitor-map">
-				<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?l=ffffff&w=a&t=m&d=7IS6SAllOCszOrUO5gri8HUNiddAeakyk06AYe4SPwM&co=2d78ad&cmo=3acc3a&cmn=ff5353&ct=ffffff"></script>
+		<!-- The filters and the map. Hidden until /js/travel-map.js switches them on. -->
+		<form class="pb-filters" id="tv-filters" aria-label="Filter the trips" hidden>
+			<div class="tv-f-top">
+				<div class="pb-field">
+					<label for="tv-year">Year</label>
+					<select id="tv-year"><option value="">All years</option></select>
+				</div>
+				<div class="pb-field">
+					<label for="tv-place">Place</label>
+					<select id="tv-place"><option value="">All places</option></select>
+				</div>
+				<div class="pb-field">
+					<label for="tv-who">Lab member</label>
+					<select id="tv-who"><option value="">Anyone</option></select>
+				</div>
 			</div>
+		</form>
+
+		<div class="tv-map" id="tv-map" data-home="{{ home_name | escape }}" data-home-lat="{{ home_lat }}" data-home-lon="{{ home_lon }}" hidden>
+			<div class="tv-bar">
+				<div class="tv-views" role="group" aria-label="Map view">
+					<button type="button" class="tv-view" data-view="na" aria-pressed="true">United States and Canada</button>
+					<button type="button" class="tv-view" data-view="world" aria-pressed="false">World</button>
+				</div>
+				<p class="tv-count" id="tv-count" aria-live="polite"></p>
+			</div>
+			<div class="tv-stage">
+				<svg id="tv-svg" viewBox="0 0 960 556" role="group" aria-label="Map of the places that lab members travelled to. Each dot is a place; press one to see its trips.">
+					<image id="tv-base" href="/images/map/north-america.svg" width="960" height="556"/>
+					<g id="tv-dots" class="tv-dots"></g>
+				</svg>
+			</div>
+			<p class="tv-note" id="tv-note" hidden></p>
+			<p class="tv-credit">A larger dot is a place with more trips. Base map drawn from Natural Earth and U.S. Census Bureau data.</p>
 		</div>
+
+		<ul class="tv-list" id="tv-list">{{ rows }}
+		</ul>
+		<p class="tv-none" id="tv-none" hidden>No trip fits these choices. <button type="button" class="tv-all" id="tv-reset">Show all</button></p>
+		<p class="tv-credit">Each trip names the lab members of that time who went. An underlined title opens the news post about the trip.</p>
+
+		<h2 class="tv-h2" id="visitors">Website visitors</h2>
+		<p>Each dot is a place from which this website has been opened. The map is drawn by MapMyVisitors and counts visits to every page of the site.</p>
+		<div class="visitor-map">
+			<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?l=ffffff&w=a&t=m&d=7IS6SAllOCszOrUO5gri8HUNiddAeakyk06AYe4SPwM&co=2d78ad&cmo=3acc3a&cmn=ff5353&ct=ffffff"></script>
+		</div>
+
 	</div>
-</div>
+</section>
+
+<script src="/js/travel-map.js" defer></script>

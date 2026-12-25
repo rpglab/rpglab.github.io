@@ -4,6 +4,8 @@ title: Six Current RPGLab members at IEEE PES General Meeting in Austin
 time: 2025-07-31
 link: 
 description: "Six of us attended the IEEE PES General Meeting in Austin from July 27 - 31."
+travel:
+ - "IEEE PES General Meeting 2025 | Austin, TX, USA | Jul 2025 | Jesus Silva-Rodriguez; Ann Mary Toms; Hassan Zahid Butt; Rida Fatima; Fan Jiang; Xingpeng Li"
 ---
 
 Six of us attended the IEEE PES General Meeting this July: <a href="/people/Jesus-SilvaRodriguez" class="" target="_blank">Jesus Silva-Rodriguez</a>, <a href="/people/Ann-Mary-Toms" class="" target="_blank">Ann Mary Toms</a>, <a href="/people/Hassan-Zahid-Butt" class="" target="_blank">Hassan Zahid Butt</a>, <a href="/people/Rida-Fatima" class="" target="_blank">Rida Fatima</a>, <a href="/people/Fan-Jiang" class="" target="_blank">Fan Jiang</a>,  and <a href="/people/Xingpeng-Li/" class="" target="_blank">Xingpeng Li</a>. 

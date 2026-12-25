@@ -4,6 +4,8 @@ title: NASA Visit and Research Recognition
 time: 2024-01-23
 link: 
 description: "Congratulations to the 4 UH team members for receiving certificates of Recognition of Excellence from NASA."
+travel:
+ - "NASA visit (Lunar Surface Power System project) | Houston, TX, USA | Jan 2024 | Xingpeng Li; Jesus Silva-Rodriguez"
 ---
 
 * Congratulations to ALL the 4 UH team members for receiving the Recognition of Excellence from NASA. 

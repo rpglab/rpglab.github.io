@@ -724,3 +724,55 @@ main.page-wide + .site-ftr { margin-top: 0; }
   .pa-facts dd:not(:first-of-type) { border-top: 0; }
   .pa-facts dd:last-of-type { padding-bottom: 0; }
 }
+
+/* ==========================================================================
+   Map page (/map/): the trips of lab members on a map and as a list.
+   The three lists above the map use the rules of the list pages (.pb-filters,
+   .pb-field). The dots are drawn by /js/travel-map.js.
+   ========================================================================== */
+
+.tv-f-top { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.4fr) minmax(0, 1.2fr); gap: 14px 18px; align-items: end; }
+.tv-map { margin: 20px 0 0; }
+.tv-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin: 0 0 10px; }
+.tv-views { display: inline-flex; border: 1px solid #B9B2A9; border-radius: 4px; overflow: hidden; background: #FFFFFF; }
+.tv-view { min-height: 40px; padding: 0 14px; border: 0; background: transparent; font: inherit; font-size: 15.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.tv-view + .tv-view { border-left: 1px solid #B9B2A9; }
+.tv-view[aria-pressed="true"] { background: var(--navy); color: #FFFFFF; }
+.tv-view:focus-visible, .tv-all:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.tv-count { margin: 0; font-weight: 600; }
+.tv-all { margin: 0 0 0 12px; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--red); text-decoration: underline; cursor: pointer; }
+.tv-stage { background: var(--navy); border-radius: 4px; overflow: hidden; }
+.tv-stage svg { display: block; width: 100%; height: auto; }
+
+.tv-dot { cursor: pointer; outline: none; }
+.tv-core { fill: var(--red); stroke: #FFFFFF; }
+.tv-hit { fill: transparent; }
+.tv-ring { fill: none; stroke: #FFFFFF; opacity: 0; }
+.tv-dot.is-on .tv-ring, .tv-dot:hover .tv-ring, .tv-dot:focus-visible .tv-ring { opacity: 1; }
+.tv-dots.has-on .tv-dot:not(.is-on) .tv-core { opacity: 0.4; }
+.tv-home .tv-core { fill: #FFFFFF; stroke: var(--red); }
+.tv-label { fill: #FFFFFF; font-family: var(--sans); font-weight: 600; paint-order: stroke; stroke: var(--navy); stroke-linejoin: round; pointer-events: none; }
+.tv-dot .tv-label { opacity: 0; }
+.tv-dot.is-on .tv-label, .tv-dot.is-latest .tv-label, .tv-dot:hover .tv-label, .tv-dot:focus-visible .tv-label { opacity: 1; }
+.tv-pulse { fill: none; stroke: #FFFFFF; transform-box: fill-box; transform-origin: center; animation: tv-pulse 2.2s ease-out infinite; }
+@keyframes tv-pulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(3.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tv-pulse { animation: none; opacity: 0; } }
+
+.tv-note, .tv-credit { margin: 8px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.tv-list { margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-2); }
+.tv-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line-2); }
+.tv-when { font-weight: 600; color: var(--ink-2); }
+.tv-event { font-size: 18px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+a.tv-event { text-decoration: underline; text-decoration-color: #B9B2A9; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a.tv-event:hover { color: var(--red); text-decoration-color: currentColor; }
+.tv-place, .tv-who { display: block; margin-top: 2px; }
+.tv-who { color: var(--ink-2); }
+.tv-local { margin-left: 6px; padding: 1px 7px; border: 1px solid var(--line-2); border-radius: 3px; font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.tv-none { margin: 22px 0 0; }
+.tv-h2 { margin: 52px 0 10px; font-size: 26px; line-height: 1.2; font-weight: 700; scroll-margin-top: 16px; }
+
+@media (max-width: 767.98px) {
+  .tv-f-top { grid-template-columns: minmax(0, 1fr); }
+  .tv-bar { flex-direction: column; align-items: flex-start; }
+  .tv-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+}

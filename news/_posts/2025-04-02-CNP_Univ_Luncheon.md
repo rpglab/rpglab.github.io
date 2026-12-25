@@ -4,6 +4,8 @@ title: CNP University Collaboration Luncheon
 time: 2025-04-02
 link: 
 description: "Attended CNP's University Collaboration Luncheon."
+travel:
+ - "CenterPoint Energy University Collaboration Luncheon | Houston, TX, USA | Apr 2025 | Xingpeng Li"
 ---
 
 * On April 2, 2025, I was invited to attend CNP's University Collaboration Luncheon. 

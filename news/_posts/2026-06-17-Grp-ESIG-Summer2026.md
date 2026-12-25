@@ -4,6 +4,8 @@ title: 3 RPGLab Students Attended the 2026 ESIG Summer Workshop
 time: 2026-06-17
 link: 
 description: "Three of our PhD students attended 2026 ESIG Summer Workshop: Hassan, Rida, and Ann."
+travel:
+ - "ESIG 2026 Summer Workshop | Denver, CO, USA | Jun 2026 | Hassan Zahid Butt; Rida Fatima; Ann Mary Toms"
 ---
 
 * Three of our PhD students, [Hassan Zahid Butt](/people/Hassan-Zahid-Butt/), [Rida Fatima](/people/Rida-Fatima/), and [Ann Mary Toms](/people/Ann-Mary-Toms/), attended the 2026 Energy Systems Integration Group (ESIG) Summer Workshop in Denver, Colorado, from June 15–17, 2026.

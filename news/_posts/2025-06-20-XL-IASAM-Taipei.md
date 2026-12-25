@@ -4,6 +4,8 @@ title: Attended the 2025 IEEE IAS Annual Meeting
 time: 2025-06-20
 link: 
 description: "Attended the IEEE IAS Annual Meeting in Taipei with 3 talks, and chaired 3 technical sessions."
+travel:
+ - "IEEE IAS Annual Meeting 2025 | Taipei, Taiwan | Jun 2025 | Xingpeng Li"
 ---
 
 * I attended the 2025 IEEE IAS Annual Meeting in Taipei, in June 2025. 

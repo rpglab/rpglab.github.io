@@ -4,6 +4,8 @@ title: Attend 53nd NAPS in College Station, TX, USA
 time: 2021-11-15
 link: 
 description: "Mingjian Tuo, Jin Lu, and Jesus Silva-Rodriguez presented our recent work on Optimal Allocation of Virtual Inertia, Optimal Skeleton Network Reconfiguration, and Micro Water-Energy Nexus respectively."
+travel:
+ - "53rd North American Power Symposium (NAPS) | College Station, TX, USA | Nov 2021 | Mingjian Tuo; Jin Lu; Jesus Silva-Rodriguez; Xingpeng Li"
 ---
 
 * <a href="/people/Mingjian-Tuo" class="off">Mingjian Tuo</a> presented our paper <a href="/papers/MJ-Tuo-NAPS-OAVI_FS/" class="off">"_Optimal Allocation of Virtual Inertia Devices for Enhancing Frequency Stability in Low-Inertia Power Systems_"</a> in the 53nd NAPS Conference.

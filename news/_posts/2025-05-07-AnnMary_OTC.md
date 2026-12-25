@@ -4,6 +4,8 @@ title: Ann Mary Toms Attended OTC and had an OTC Video Interview
 time: 2025-05-07
 link: 
 description: "Ann Mary Toms attended OTC - the largest conference in the offshore energy industry, and presented her work there."
+travel:
+ - "Offshore Technology Conference (OTC) 2025 | Houston, TX, USA | May 2025 | Ann Mary Toms"
 ---
 
 * Ann Mary Toms from our lab attended OTC, and presented her work on offshore microgrid optimal sizing there. 

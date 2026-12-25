@@ -1,0 +1,37 @@
+# Places of the Map page (/map/).
+# One line for each place that a "travel:" line of a news post or a line of _data/trips.yml names: the name
+# exactly as that line writes it, then its latitude (north is positive) and its longitude (east is positive), in degrees.
+# A place that is missing here still shows in the list of trips, but gets no dot on the map.
+# "home: true" marks where the lab is: events there are listed as local, and the place has its own mark.
+"Houston, TX, USA": {lat: 29.76, lon: -95.37, home: true}
+"College Station, TX, USA": {lat: 30.63, lon: -96.33}
+"Austin, TX, USA": {lat: 30.27, lon: -97.74}
+"Dallas, TX, USA": {lat: 32.78, lon: -96.80}
+"El Paso, TX, USA": {lat: 31.76, lon: -106.49}
+"Salt Lake City, UT, USA": {lat: 40.76, lon: -111.89}
+"Atlanta, GA, USA": {lat: 33.75, lon: -84.39}
+"Orlando, FL, USA": {lat: 28.54, lon: -81.38}
+"Asheville, NC, USA": {lat: 35.60, lon: -82.55}
+"Seattle, WA, USA": {lat: 47.61, lon: -122.33}
+"Irvine, CA, USA": {lat: 33.68, lon: -117.83}
+"San Diego, CA, USA": {lat: 32.72, lon: -117.16}
+"Hartford, CT, USA": {lat: 41.77, lon: -72.67}
+"Chicago, IL, USA": {lat: 41.88, lon: -87.63}
+"Denver, CO, USA": {lat: 39.74, lon: -104.99}
+"Waterloo, ON, Canada": {lat: 43.46, lon: -80.52}
+"Montréal, QC, Canada": {lat: 45.50, lon: -73.57}
+"Vancouver, BC, Canada": {lat: 49.28, lon: -123.12}
+"Paris, France": {lat: 48.86, lon: 2.35}
+"Taipei, Taiwan": {lat: 25.03, lon: 121.57}
+"Auckland, New Zealand": {lat: -36.85, lon: 174.76}
+"Wollongong, NSW, Australia": {lat: -34.42, lon: 150.89}
+"Sydney, NSW, Australia": {lat: -33.87, lon: 151.21}
+"Portland, OR, USA": {lat: 45.52, lon: -122.68}
+"Phoenix, AZ, USA": {lat: 33.45, lon: -112.07}
+"Wichita, KS, USA": {lat: 37.69, lon: -97.34}
+"Washington, DC, USA": {lat: 38.91, lon: -77.04}
+"New Orleans, LA, USA": {lat: 29.95, lon: -90.07}
+"Detroit, MI, USA": {lat: 42.33, lon: -83.05}
+"Maui, HI, USA": {lat: 20.91, lon: -156.69}
+"Little Rock, AR, USA": {lat: 34.75, lon: -92.29}
+"Banff, AB, Canada": {lat: 51.18, lon: -115.57}

@@ -4,6 +4,8 @@ title: RPGLab at the 2026 IEEE PES General Meeting in Montréal
 time: 2026-07-23
 link: 
 description: "We presented three papers, and chaired two panels with colleagues."
+travel:
+ - "IEEE PES General Meeting 2026 | Montréal, QC, Canada | Jul 2026 | Xingpeng Li"
 ---
 
 * We contributed three conference papers and chaired/co-chaired two panels including IEEE PES Outstanding Dissertation Panel and a technical panel described below.

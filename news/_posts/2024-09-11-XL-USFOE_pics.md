@@ -4,6 +4,8 @@ title: Attended the US Frontiers of Engineering (USFOE) Symposium of NAE
 time: 2024-09-11
 link: 
 description: "Xingpeng Li attended the US Frontiers of Engineering (USFOE) Symposium of NAE (by invite only)."
+travel:
+ - "NAE US Frontiers of Engineering Symposium | Irvine, CA, USA | Sep 2024 | Xingpeng Li"
 ---
 
 * As an invited General Participate, Dr. Xingpeng Li attended the 2024 USFOE during September 11-14 at the National Academies’ Beckman Center in Irvine, California. 

@@ -4,6 +4,8 @@ title: Four RPGLab members at the PES General Meeting in Orlando
 time: 2023-07-23
 link: 
 description: "Four of us attended the IEEE PES General Meeting in Orlando from July 16 - 20."
+travel:
+ - "IEEE PES General Meeting 2023 | Orlando, FL, USA | Jul 2023 | Cunzhi Zhao; Jin Lu; Jonathan Yang; Xingpeng Li"
 ---
 
 Four of us attended the IEEE PES General Meeting this July: <a href="/people/Cunzhi-Zhao/" class="">Cunzhi Zhao (PhD student)</a>, <a href="/people/Jin-Lu" class="">Jin Lu (PhD student)</a>, <a href="/people/Jonathan-Yang" class="">Jonathan Yang (K-12 student)</a>, and <a href="/people/Xingpeng-Li/" class="">Xingpeng Li (RPGLab Director)</a>. Location: Orlando, Florida, USA

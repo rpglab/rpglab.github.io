@@ -4,6 +4,8 @@ title: Organized the 2026 Data Center Grid Integration Workshop at UH
 time: 2026-11-19
 link: 
 description: "We organized the Data Center Grid Integration Workshop at UH, bringing together nearly 60 participants from utilities, industry, national lab, and academia."
+travel:
+ - "Data Center Grid Integration Workshop 2026 (UH) | Houston, TX, USA | Nov 2026 | Ann Mary Toms; Haoxiang Wan; Fan Jiang; Linhan Fang; Xingpeng Li"
 ---
 
 * We organized the **Data Center Grid Integration Workshop** at the University of Houston on November 19, 2026. The workshop brought together nearly 60 participants from utilities, industry, national lab, and academia for technical discussions on the growing challenges and opportunities associated with data center grid integration.

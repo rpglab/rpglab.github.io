@@ -4,6 +4,8 @@ title: Three RPGLab members at the Hydrogen Energy Symposium
 time: 2024-04-17
 link: 
 description: "Ann Mary Toms, Jin Lu, and Jesus Silva-Rodriguez presented their hydrogen energy-related work at this Symposium."
+travel:
+ - "Gulf Coast Hydrogen Ecosystem Symposium (UH Energy) | Houston, TX, USA | Apr 2024 | Ann Mary Toms; Jin Lu; Jesus Silva-Rodriguez"
 ---
 
 Three PhD students from our lab presented their hydrogen energy-related work at the Symposium of "The Gulf Coast Hydrogen Ecosystem - Opportunities and Solutions" organized by UH Energy on April 17. They are <a href="/people/Ann-Mary-Toms" class="off" target="_blank">Ann Mary Toms</a>, <a href="/people/Jin-Lu" class="off" target="_blank">Jin Lu</a>, <a href="/people/Jesus-SilvaRodriguez" class="off" target="_blank">Jesus Silva-Rodriguez</a>.

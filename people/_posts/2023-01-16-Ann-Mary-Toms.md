@@ -52,4 +52,4 @@ First Job: Postdoctoral Researcher, Colorado State University, Colorado, USA.
 * Grid integration of renewable generation
 * Power system control, operations and planning
 * Demand Side Management
-* Battery Storage System Planning
+* Battery Storage System Planning

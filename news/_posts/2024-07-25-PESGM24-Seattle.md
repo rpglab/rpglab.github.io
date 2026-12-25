@@ -4,6 +4,8 @@ title: Three RPGLab members at the PES General Meeting in Seattle
 time: 2024-07-25
 link: 
 description: "Three of us attended the IEEE PES General Meeting in Seattle from July 21 - 25."
+travel:
+ - "IEEE PES General Meeting 2024 | Seattle, WA, USA | Jul 2024 | Jesus Silva-Rodriguez; Ann Mary Toms; Xingpeng Li"
 ---
 
 Three of us attended the IEEE PES General Meeting this July: <a href="/people/Jesus-SilvaRodriguez" class="" target="_blank">Jesus Silva-Rodriguez</a>, <a href="/people/Ann-Mary-Toms" class="" target="_blank">Ann Mary Toms</a>, and <a href="/people/Xingpeng-Li/" class="" target="_blank">Xingpeng Li</a>. 

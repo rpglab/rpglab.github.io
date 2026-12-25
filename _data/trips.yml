@@ -1,0 +1,25 @@
+# Trips of the Map page (/map/) that have no news post.
+# A trip with a news post belongs in that post instead, as a line under "travel:".
+# One line for each trip here: the day it began (year-month-day), the event, the place, when (ending with
+# the year), and the lab members who went, with "; " between them. The page puts all trips in order of date
+# and lists these without a link. The place needs a line in _data/places.yml to get its dot.
+- "2026-06-21 | ACM e-Energy 2026 | Banff, AB, Canada | Jun 2026 | Xingpeng Li"
+- "2026-04-21 | Gurobi Powering Decisions Optimization Summit 2026 | Denver, CO, USA | Apr 2026 | Xingpeng Li"
+- "2026-03-31 | ERCOT Innovation Summit 2026 | Austin, TX, USA | Mar 2026 | Xingpeng Li"
+- "2024-02-12 | Texas Power and Energy Conference (TPEC) 2024 | College Station, TX, USA | Feb 2024 | Jin Lu"
+- "2023-09-15 | Southeast Symposium on Contemporary Engineering Topics (SSCET) 2023 | Little Rock, AR, USA | Sep 2023 | Xingpeng Li"
+- "2023-05-01 | Offshore Technology Conference (OTC) 2023 | Houston, TX, USA | May 2023 | Xingpeng Li"
+- "2023-02-13 | Texas Power and Energy Conference (TPEC) 2023 | College Station, TX, USA | Feb 2023 | Cunzhi Zhao"
+- "2023-01-03 | Hawaii International Conference on System Sciences (HICSS) 2023 | Maui, HI, USA | Jan 2023 | Xingpeng Li"
+- "2022-10-09 | IEEE IAS Annual Meeting 2022 | Detroit, MI, USA | Oct 2022 | Xingpeng Li"
+- "2022-07-17 | IEEE PES General Meeting 2022 | Denver, CO, USA | Jul 2022 | Xingpeng Li"
+- "2022-04-24 | IEEE PES ISGT North America 2022 | New Orleans, LA, USA | Apr 2022 | Cunzhi Zhao; Xingpeng Li"
+- "2022-03-30 | IEEE Green Technologies Conference 2022 | Houston, TX, USA | Mar 2022 | Xingpeng Li"
+- "2020-02-17 | IEEE PES ISGT North America 2020 | Washington, DC, USA | Feb 2020 | Xingpeng Li"
+- "2019-11-14 | Georgia Tech Workshop on Energy Systems and Optimization 2019 | Atlanta, GA, USA | Nov 2019 | Xingpeng Li"
+- "2019-10-20 | INFORMS Annual Meeting 2019 | Seattle, WA, USA | Oct 2019 | Xingpeng Li"
+- "2019-10-13 | 51st North American Power Symposium (NAPS) | Wichita, KS, USA | Oct 2019 | Arun Venkatesh Ramesh; Xingpeng Li"
+- "2019-08-04 | IEEE PES General Meeting 2019 | Atlanta, GA, USA | Aug 2019 | Arun Venkatesh Ramesh; Xingpeng Li"
+- "2019-02-07 | Texas Power and Energy Conference (TPEC) 2019 | College Station, TX, USA | Feb 2019 | Xingpeng Li"
+- "2018-11-04 | INFORMS Annual Meeting 2018 | Phoenix, AZ, USA | Nov 2018 | Xingpeng Li"
+- "2018-09-23 | IEEE Energy Conversion Congress and Exposition (ECCE) 2018 | Portland, OR, USA | Sep 2018 | Xingpeng Li"
